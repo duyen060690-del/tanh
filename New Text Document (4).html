@@ -1,0 +1,3742 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hệ thống Ngữ âm &amp; Ngữ pháp Tiếng Anh</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --surface-2: #f4f4f5;
+      --text: #18181b;
+      --text-muted: #52525b;
+      --border: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --primary: #0f172a;
+      --primary-text: #ffffff;
+      --primary-soft: #f1f5f9;
+      --stress: #b91c1c;
+      --stress-soft: #fef2f2;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --radius: 6px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #09090b;
+      --surface: #111113;
+      --surface-2: #18181b;
+      --text: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --border: #27272a;
+      --border-strong: #3f3f46;
+      --primary: #e4e4e7;
+      --primary-text: #09090b;
+      --primary-soft: #27272a;
+      --stress: #f87171;
+      --stress-soft: rgba(248, 113, 113, 0.12);
+      --success: #4ade80;
+      --success-soft: rgba(74, 222, 128, 0.1);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 14.5px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .search-wrapper {
+      flex: 1;
+      min-width: 240px;
+      max-width: 440px;
+      position: relative;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 2px 3px 2px 10px;
+    }
+    .search-box:focus-within {
+      background: var(--surface);
+      border-color: var(--text);
+    }
+    .search-box input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+      padding: 5px 4px 5px 0;
+    }
+    .kbd-hint {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 0 5px;
+      user-select: none;
+    }
+    .search-box button {
+      background: var(--primary);
+      color: var(--primary-text);
+      border: none;
+      border-radius: 4px;
+      padding: 6px 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.84rem;
+    }
+    .search-box button:hover { opacity: 0.88; }
+
+    .autocomplete-list {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      z-index: 200;
+      max-height: 260px;
+      overflow-y: auto;
+      display: none;
+    }
+    .autocomplete-item {
+      padding: 8px 12px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+    .autocomplete-item:last-child { border-bottom: none; }
+    .autocomplete-item:hover { background: var(--surface-2); }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    select, .btn-plain {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 6px 9px;
+      font-size: 0.82rem;
+      font-family: inherit;
+      cursor: pointer;
+      outline: none;
+    }
+    select:hover, .btn-plain:hover { background: var(--surface-2); }
+    #voiceSelect { max-width: 155px; text-overflow: ellipsis; }
+
+    .autospeak-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.82rem;
+      padding: 5px 9px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--surface);
+      cursor: pointer;
+      user-select: none;
+    }
+    .autospeak-label:hover { background: var(--surface-2); }
+
+    .api-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--border-strong);
+      display: inline-block;
+      margin-right: 5px;
+    }
+    .api-dot.active { background: var(--success); }
+
+    .subnav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .subnav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      gap: 24px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--text-muted);
+      padding: 11px 2px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active {
+      color: var(--text);
+      border-bottom-color: var(--text);
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 20px auto;
+      padding: 0 20px 60px;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 16px;
+    }
+
+    .inline-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+    .text-link {
+      background: transparent;
+      border: none;
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--border-strong);
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-family: inherit;
+    }
+    .text-link:hover { text-decoration-color: var(--text); }
+
+    .word-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .word-title {
+      font-size: 2.1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      text-transform: lowercase;
+    }
+    .meta-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+      font-size: 0.94rem;
+    }
+    .ipa-text {
+      font-family: "Lucida Sans Unicode", "DejaVu Sans", Arial, sans-serif;
+      color: var(--text);
+      font-weight: 600;
+    }
+    .source-text {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      border-left: 1px solid var(--border-strong);
+      padding-left: 10px;
+    }
+    .wordlist-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+    }
+    .wordlist-badge.in-list {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: var(--success);
+    }
+    .wordlist-badge.not-in-list {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+    .wordlist-badge.loading-list {
+      background: var(--surface-2);
+      color: var(--text-muted);
+    }
+
+    .audio-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .btn-action {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      padding: 6px 12px;
+      border-radius: var(--radius);
+      font-size: 0.83rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .btn-action:hover { background: var(--surface-2); border-color: var(--text); }
+    .btn-action.primary {
+      background: var(--primary);
+      color: var(--primary-text);
+      border-color: var(--primary);
+    }
+    .btn-action.primary:hover { opacity: 0.88; }
+
+    .vi-highlight-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+    .vi-highlight-title {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .vi-main-meaning {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .vi-sub-note {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    .syllable-panel {
+      margin: 16px 0;
+      padding: 16px 18px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .syllable-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+    .syllable-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .syl-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .syl-box {
+      padding: 9px 16px;
+      border-radius: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      font-size: 1.3rem;
+      font-weight: 600;
+      min-width: 52px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .syl-box.stressed {
+      background: var(--stress-soft);
+      border: 2px solid var(--stress);
+      color: var(--stress);
+      font-weight: 800;
+      font-size: 1.45rem;
+    }
+    .syl-cap {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+    .syl-cap.stressed {
+      color: var(--stress);
+      font-weight: 700;
+    }
+    .syl-sep {
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .rule-line {
+      font-size: 0.9rem;
+      color: var(--text);
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .homograph-box {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+    .homograph-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .homograph-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .meaning-block { margin-top: 18px; }
+    .pos-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      border-bottom: 1px solid var(--border-strong);
+      padding-bottom: 3px;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+    .def-list { list-style: decimal; padding-left: 18px; }
+    .def-list li {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+    .def-list li:last-child { border-bottom: none; }
+    .def-vi {
+      color: var(--text);
+      font-weight: 600;
+      margin-top: 3px;
+    }
+    .def-example {
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-size: 0.88rem;
+    }
+    .def-example-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .def-example-vi {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 2px;
+    }
+    .btn-xs {
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      border-radius: 4px;
+      padding: 1px 7px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .btn-xs:hover { color: var(--text); border-color: var(--text); }
+
+    .tts-reader textarea, .batch-textarea {
+      width: 100%;
+      min-height: 76px;
+      padding: 10px 12px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.93rem;
+      resize: vertical;
+      margin: 10px 0;
+      outline: none;
+    }
+    .tts-reader textarea:focus, .batch-textarea:focus { background: var(--surface); border-color: var(--text); }
+
+    .batch-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .batch-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .batch-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-top: 14px;
+    }
+    table.batch-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+    table.batch-table th, table.batch-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+    table.batch-table th {
+      background: var(--surface-2);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+    table.batch-table tr:last-child td { border-bottom: none; }
+    table.batch-table tr:hover td { background: var(--surface-2); }
+    table.batch-table tr.is-speaking td { background: var(--primary-soft); }
+    .batch-word-cell {
+      white-space: nowrap;
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+    .mini-dot {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 0 5px;
+      border-radius: 3px;
+      margin-left: 4px;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+    .mini-dot.ok { background: var(--success-soft); color: var(--success); border: 1px solid var(--success); }
+    .mini-dot.no { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger); }
+    .mini-dot.wait { background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border); }
+    .batch-syl-cell {
+      white-space: nowrap;
+      font-size: 0.92rem;
+    }
+    .batch-syl-stress {
+      color: var(--stress);
+      font-weight: 800;
+      background: var(--stress-soft);
+      border: 1px solid var(--stress);
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+    .batch-stress-pos {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-left: 5px;
+    }
+    .batch-ipa-cell {
+      white-space: nowrap;
+      font-family: "Lucida Sans Unicode", "DejaVu Sans", Arial, sans-serif;
+      font-weight: 600;
+    }
+    .batch-rule-cell {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      min-width: 180px;
+    }
+
+    .grammar-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 840px) {
+      .grammar-layout { grid-template-columns: 1fr; }
+    }
+    .grammar-sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      position: sticky;
+      top: 66px;
+      max-height: calc(100vh - 90px);
+      overflow-y: auto;
+    }
+    .grammar-filter {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      margin-bottom: 10px;
+      font-size: 0.86rem;
+      outline: none;
+    }
+    .grammar-group-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin: 12px 0 4px 8px;
+      letter-spacing: 0.05em;
+    }
+    .grammar-nav-item {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-left: 2px solid transparent;
+      padding: 6px 10px;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .grammar-nav-item:hover { color: var(--text); }
+    .grammar-nav-item.active {
+      color: var(--text);
+      border-left-color: var(--text);
+      background: var(--surface-2);
+      font-weight: 600;
+    }
+
+    .grammar-content h2 { font-size: 1.45rem; margin-bottom: 4px; }
+    .grammar-subtitle { color: var(--text-muted); margin-bottom: 16px; font-size: 0.92rem; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .formula-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 10px 12px;
+    }
+    .formula-box .f-type {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .formula-box code {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .grammar-section-h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin: 18px 0 8px;
+    }
+    .styled-list { padding-left: 18px; }
+    .styled-list li { margin-bottom: 6px; font-size: 0.92rem; }
+    .example-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .example-row:last-child { border-bottom: none; }
+    .example-en { font-weight: 600; font-size: 0.93rem; }
+    .example-vi { font-size: 0.85rem; color: var(--text-muted); }
+
+    table.grammar-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 0.88rem;
+    }
+    table.grammar-table th, table.grammar-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+    table.grammar-table th {
+      border-bottom: 2px solid var(--border-strong);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+    .rule-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .rule-card h3 { font-size: 1rem; margin-bottom: 8px; }
+    .quiz-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .quiz-opt-btn {
+      padding: 8px 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .quiz-opt-btn:hover { background: var(--surface-2); }
+    .quiz-opt-btn.correct { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+    .quiz-opt-btn.wrong { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+
+    .btvn-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .btvn-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .hw-question {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .hw-question:last-child { border-bottom: none; }
+    .hw-q-title {
+      font-weight: 600;
+      font-size: 0.96rem;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .hw-tag {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+      padding: 1px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+      font-weight: 500;
+    }
+    .hw-opts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+    }
+    .hw-opt {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-size: 0.9rem;
+      background: var(--surface);
+    }
+    .hw-opt:hover { background: var(--surface-2); }
+    .hw-opt.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      font-weight: 600;
+    }
+    .hw-opt.is-correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+      color: var(--success);
+      font-weight: 600;
+    }
+    .hw-opt.is-wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+    .hw-exp {
+      margin-top: 8px;
+      padding: 8px 12px;
+      background: var(--surface-2);
+      border-left: 3px solid var(--border-strong);
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+    .hw-score-banner {
+      padding: 14px 18px;
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .hw-add-panel {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      display: none;
+    }
+    .hw-add-panel.open { display: block; }
+    .hw-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px 22px;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .form-group { margin-bottom: 12px; }
+    .form-group label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+    .api-guide-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+    }
+    .api-guide-box ol {
+      padding-left: 18px;
+      margin-top: 4px;
+    }
+    .api-guide-box a {
+      color: var(--text);
+      font-weight: 600;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      margin: 12px 0;
+      cursor: pointer;
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--primary);
+      color: var(--primary-text);
+      padding: 8px 14px;
+      border-radius: var(--radius);
+      font-size: 0.84rem;
+      font-weight: 500;
+      z-index: 600;
+      display: none;
+    }
+    .toast.show { display: block; }
+
+    @media print {
+      header, .subnav, .btvn-toolbar, .hw-add-panel, #hwHistoryCard, .btn-xs, .btn-action, .toast {
+        display: none !important;
+      }
+      body { background: #fff; color: #000; }
+      .card { border: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">English Phonetics &amp; Grammar</div>
+
+    <div class="search-wrapper">
+      <div class="search-box">
+        <input type="text" id="smartSearchInput" placeholder="Tra từ hoặc cụm từ tiếng Anh (vd: support, understand)..." autocomplete="off" />
+        <span class="kbd-hint" title="Nhấn / để tìm nhanh">/</span>
+        <button id="searchBtn">Tra cứu</button>
+      </div>
+      <div class="autocomplete-list" id="autocompleteList"></div>
+    </div>
+
+    <div class="controls">
+      <select id="accentSelect" title="Vùng giọng">
+        <option value="en-US">Anh - Mỹ (US)</option>
+        <option value="en-GB">Anh - Anh (UK)</option>
+        <option value="en-AU">Anh - Úc (AU)</option>
+      </select>
+      <select id="voiceSelect" title="Giọng đọc thiết bị">
+        <option value="">Mặc định</option>
+      </select>
+      <select id="speedSelect" title="Tốc độ">
+        <option value="0.92" selected>0.92x</option>
+        <option value="1">1.0x</option>
+        <option value="0.78">0.78x</option>
+        <option value="0.58">0.58x</option>
+      </select>
+      <label class="autospeak-label" title="Tự động đọc phát âm bằng JS khi tra từ">
+        <input type="checkbox" id="autoSpeakToggle" checked />
+        <span>Tự đọc</span>
+      </label>
+      <button class="btn-plain" id="apiConfigBtn" onclick="openApiModal()">
+        <span class="api-dot" id="apiStatusDot"></span>API Giọng
+      </button>
+      <button class="btn-plain" id="themeToggle">Tối</button>
+    </div>
+  </div>
+</header>
+
+<nav class="subnav">
+  <div class="subnav-inner">
+    <button class="tab-btn active" data-tab="lookup">Tra cứu Trọng âm &amp; Giải nghĩa</button>
+    <button class="tab-btn" data-tab="batch">Tra nhiều từ cùng lúc</button>
+    <button class="tab-btn" data-tab="grammar">Ngữ pháp Tiếng Anh (21 chuyên đề)</button>
+    <button class="tab-btn" data-tab="rules">Quy tắc Trọng âm &amp; Kiểm tra</button>
+    <button class="tab-btn" data-tab="btvn">Bài tập về nhà (BTVN)</button>
+  </div>
+</nav>
+
+<main class="container">
+  <section id="tab-lookup" class="tab-panel active">
+    <div class="inline-links">
+      <span>Ví dụ:</span>
+      <button class="text-link" data-lookup="web">web</button>
+      <button class="text-link" data-lookup="support">support</button>
+      <button class="text-link" data-lookup="understand">understand</button>
+      <button class="text-link" data-lookup="information">information</button>
+      <button class="text-link" data-lookup="university">university</button>
+      <button class="text-link" data-lookup="comfortable">comfortable</button>
+      <button class="text-link" data-lookup="schedule">schedule</button>
+      <button class="text-link" data-lookup="record">record</button>
+      <button class="text-link" data-lookup="present">present</button>
+      <button class="text-link" data-lookup="a bad apple">a bad apple</button>
+    </div>
+
+    <div id="lookupResultCard" class="card"></div>
+
+    <div class="card tts-reader">
+      <div style="font-weight:700; font-size:0.96rem;">Đọc câu / đoạn văn bản</div>
+      <textarea id="customText">Practice makes perfect. Understanding syllable stress is essential for clear pronunciation.</textarea>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <button class="btn-action primary" id="speakCustomBtn">Đọc</button>
+        <button class="btn-action" onclick="stopSpeaking()">Dừng</button>
+        <span id="voiceInfoTag" style="font-size: 0.8rem; color: var(--text-muted);"></span>
+      </div>
+    </div>
+
+    <div class="inline-links" id="historyCard" style="display:none; margin-top:6px;">
+      <span>Đã tra:</span>
+      <span id="historyChips" style="display:inline-flex; gap:10px; flex-wrap:wrap;"></span>
+      <button class="btn-xs" onclick="clearHistory()">Xóa</button>
+    </div>
+  </section>
+
+  <section id="tab-batch" class="tab-panel">
+    <div class="card">
+      <div class="batch-toolbar">
+        <div>
+          <div style="font-weight:700; font-size:1.05rem;">Xem &amp; Phân tích nhiều từ trong 1 bảng</div>
+          <div style="font-size:0.84rem; color:var(--text-muted);">Nhập nhiều từ (cách bằng dấu cách, dấu phẩy hoặc xuống dòng) để xem tách âm tiết, trọng âm, IPA, nghĩa tiếng Việt và nghe cùng lúc.</div>
+        </div>
+        <div class="inline-links" style="margin-bottom:0;">
+          <span>Nạp nhanh:</span>
+          <button class="text-link" onclick="loadBatchPreset('common')">Mẫu hay gặp</button>
+          <button class="text-link" onclick="loadBatchPreset('local')">Từ điển chuẩn</button>
+          <button class="text-link" onclick="loadBatchPreset('homographs')">Từ đồng dạng (N/V)</button>
+        </div>
+      </div>
+
+      <textarea id="batchInput" class="batch-textarea" placeholder="Nhập các từ hoặc cụm từ, vd: support, understand, information, university, comfortable, schedule, hotel, police, photograph, photography, photographic"></textarea>
+
+      <div class="batch-actions">
+        <button class="btn-action primary" onclick="runBatchLookup()">Phân tích tất cả</button>
+        <button class="btn-action" onclick="speakBatchAll()">Đọc lần lượt (JS)</button>
+        <button class="btn-action" onclick="stopSpeaking()">Dừng đọc</button>
+        <button class="btn-action" onclick="document.getElementById('batchInput').value=''; document.getElementById('batchResultArea').innerHTML=''; batchItems=[];">Xóa</button>
+        <span id="batchStatusText" style="font-size:0.82rem; color:var(--text-muted);"></span>
+      </div>
+
+      <div id="batchResultArea"></div>
+    </div>
+  </section>
+
+  <section id="tab-grammar" class="tab-panel">
+    <div class="grammar-layout">
+      <aside class="grammar-sidebar">
+        <input type="text" class="grammar-filter" id="grammarFilter" placeholder="Lọc chuyên đề..." />
+        <div id="grammarNavContainer"></div>
+      </aside>
+      <div class="card grammar-content" id="grammarDetail"></div>
+    </div>
+  </section>
+
+  <section id="tab-rules" class="tab-panel">
+    <div class="card" id="quizCard">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-bottom:1px solid var(--border); padding-bottom:10px;">
+        <div>
+          <div style="font-weight:700; font-size:1.05rem;">Kiểm tra nhận diện Trọng âm</div>
+          <div style="font-size:0.85rem; color:var(--text-muted);">Chọn âm tiết mang trọng âm chính của từ.</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span style="font-weight:600; font-size:0.88rem;" id="quizScore">Kết quả: 0 / 0</span>
+          <button class="btn-xs" onclick="resetQuiz()">Làm lại</button>
+        </div>
+      </div>
+      <div id="quizBody" style="margin-top:14px;"></div>
+    </div>
+
+    <div class="rules-grid">
+      <div class="rule-card">
+        <h3>1. Từ có 2 âm tiết</h3>
+        <ul class="styled-list">
+          <li><strong>Danh từ &amp; Tính từ:</strong> Thường rơi vào <strong>âm tiết thứ 1</strong> (<em>TA-ble, HAP-py, DOC-tor</em>).</li>
+          <li><strong>Động từ &amp; Giới từ:</strong> Thường rơi vào <strong>âm tiết thứ 2</strong> (<em>be-GIN, de-CIDE, a-BOVE</em>).</li>
+          <li><strong>Ngoại lệ:</strong> <em>ho-TEL, ma-CHINE, po-LICE</em> (Danh từ nhấn 2); <em>O-pen, VIS-it, HAP-pen</em> (Động từ nhấn 1).</li>
+        </ul>
+      </div>
+
+      <div class="rule-card">
+        <h3>2. Hậu tố kéo trọng âm ngay trước nó</h3>
+        <ul class="styled-list">
+          <li>Các đuôi: <strong>-tion, -sion, -ic, -ical, -ian, -ial, -ious, -eous</strong>.</li>
+          <li><em>in-for-<strong>MA</strong>-tion</em> · <em>pho-to-<strong>GRAPH</strong>-ic</em></li>
+          <li><em>mu-<strong>SI</strong>-cian</em> · <em>de-<strong>CI</strong>-sion</em></li>
+        </ul>
+      </div>
+
+      <div class="rule-card">
+        <h3>3. Hậu tố đẩy trọng âm về âm thứ 3 từ cuối</h3>
+        <ul class="styled-list">
+          <li>Các đuôi: <strong>-cy, -ty, -phy, -gy, -al, -ise/-ize, -ate</strong> (từ ≥ 3 âm tiết).</li>
+          <li><em>u-ni-<strong>VER</strong>-si-ty</em> · <em>pho-<strong>TOG</strong>-ra-phy</em></li>
+          <li><em>bi-<strong>OL</strong>-o-gy</em> · <em><strong>ED</strong>-u-cate</em></li>
+        </ul>
+      </div>
+
+      <div class="rule-card">
+        <h3>4. Hậu tố tự nhận trọng âm chính</h3>
+        <ul class="styled-list">
+          <li>Các đuôi: <strong>-ee, -eer, -ese, -ette, -oo, -oon, -aire, -esque</strong>.</li>
+          <li><em>em-ploy-<strong>EE</strong></em> · <em>en-gi-<strong>NEER</strong></em></li>
+          <li><em>Viet-nam-<strong>ESE</strong></em> · <em>cig-a-<strong>RETTE</strong></em> · <em>bal-<strong>LOON</strong></em></li>
+        </ul>
+      </div>
+
+      <div class="rule-card">
+        <h3>5. Tiền tố &amp; Hậu tố không đổi trọng âm</h3>
+        <ul class="styled-list">
+          <li><strong>Tiền tố:</strong> <em>un-, im-, in-, dis-, re-, pre-, over-</em> không nhận trọng âm (<em>un-HAP-py, dis-a-GREE</em>).</li>
+          <li><strong>Hậu tố:</strong> <em>-ment, -ness, -less, -ful, -ly, -er, -able, -ing</em> giữ nguyên trọng âm từ gốc (<em>de-VEL-op-ment</em>).</li>
+        </ul>
+      </div>
+
+      <div class="rule-card">
+        <h3>6. Quy tắc tách âm tiết cơ bản</h3>
+        <ul class="styled-list">
+          <li>Số âm tiết tương ứng số nguyên âm phát âm được (bỏ qua 'e' câm cuối từ).</li>
+          <li><strong>VC-CV:</strong> Hai phụ âm giữa tách ở giữa (<em>doc-tor, hap-py</em>).</li>
+          <li><strong>V-CV:</strong> Một phụ âm giữa thường đi theo sau (<em>pa-per, mu-sic</em>).</li>
+          <li><strong>Đuôi -le:</strong> Giữ phụ âm ngay trước nó (<em>ta-ble, ap-ple</em>).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-btvn" class="tab-panel">
+    <div class="card">
+      <div class="btvn-toolbar">
+        <div class="btvn-controls">
+          <select id="hwTopicSelect" title="Chủ đề bài tập">
+            <option value="all">Tất cả chủ đề</option>
+            <option value="tenses">12 Thì Tiếng Anh</option>
+            <option value="grammar">Ngữ pháp Trọng tâm</option>
+            <option value="stress">Trọng âm &amp; Phát âm</option>
+            <option value="custom">Bài tập Thầy giao (Tự thêm)</option>
+          </select>
+          <select id="hwCountSelect" title="Số câu hỏi">
+            <option value="5">5 câu</option>
+            <option value="10" selected>10 câu</option>
+            <option value="15">15 câu</option>
+            <option value="999">Tất cả</option>
+          </select>
+          <button class="btn-action primary" onclick="startBtvn()">Tạo đề mới</button>
+        </div>
+        <div class="btvn-controls">
+          <button class="btn-action" onclick="toggleHwAddPanel()">+ Thêm câu hỏi</button>
+          <button class="btn-action" onclick="window.print()">In đề</button>
+        </div>
+      </div>
+
+      <div class="hw-add-panel" id="hwAddPanel">
+        <div style="font-weight:700; margin-bottom:10px;">Thêm câu hỏi BTVN mới (Lưu cục bộ)</div>
+        <div class="form-group">
+          <label for="newHwQ">Câu hỏi tiếng Anh</label>
+          <input type="text" id="newHwQ" placeholder="Ví dụ: If I ____ you, I would study harder." />
+        </div>
+        <div class="hw-grid-2">
+          <div class="form-group">
+            <label for="newHwA">Đáp án A</label>
+            <input type="text" id="newHwA" placeholder="am" />
+          </div>
+          <div class="form-group">
+            <label for="newHwB">Đáp án B</label>
+            <input type="text" id="newHwB" placeholder="was" />
+          </div>
+          <div class="form-group">
+            <label for="newHwC">Đáp án C</label>
+            <input type="text" id="newHwC" placeholder="were" />
+          </div>
+          <div class="form-group">
+            <label for="newHwD">Đáp án D</label>
+            <input type="text" id="newHwD" placeholder="have been" />
+          </div>
+        </div>
+        <div class="hw-grid-2">
+          <div class="form-group">
+            <label for="newHwAns">Đáp án đúng</label>
+            <select id="newHwAns">
+              <option value="0">A</option>
+              <option value="1">B</option>
+              <option value="2">C</option>
+              <option value="3">D</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="newHwExp">Giải thích tiếng Việt</label>
+            <input type="text" id="newHwExp" placeholder="Câu điều kiện loại 2 dùng 'were' cho mọi ngôi." />
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; justify-content:flex-end;">
+          <button class="btn-action" onclick="toggleHwAddPanel()">Đóng</button>
+          <button class="btn-action primary" onclick="saveCustomHw()">Lưu câu hỏi</button>
+        </div>
+      </div>
+
+      <div id="hwResultBanner"></div>
+      <div id="hwListContainer"></div>
+      <div id="hwSubmitRow" style="margin-top:16px; display:flex; gap:10px; align-items:center;"></div>
+    </div>
+
+    <div class="card" id="hwHistoryCard" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <strong style="font-size:0.95rem;">Lịch sử nộp bài BTVN</strong>
+        <button class="btn-xs" onclick="clearHwHistory()">Xóa lịch sử</button>
+      </div>
+      <div id="hwHistoryBody"></div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="apiModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <strong>Cấu hình API Giọng đọc</strong>
+      <button class="btn-xs" onclick="closeApiModal()">Đóng</button>
+    </div>
+
+    <div class="form-group">
+      <label for="apiProvider">Nguồn phát âm</label>
+      <select id="apiProvider" onchange="toggleProviderFields()">
+        <option value="browser">Mặc định (Audio từ điển + Giọng thiết bị)</option>
+        <option value="elevenlabs">ElevenLabs API (Gói Free dùng giọng Voice Design)</option>
+        <option value="openai">OpenAI TTS / API Tương thích</option>
+      </select>
+    </div>
+
+    <div id="elevenlabsFields" style="display:none;">
+      <div class="api-guide-box">
+        <strong>Lưu ý gói Miễn phí ElevenLabs:</strong>
+        <ol>
+          <li>Tạo key tại <a href="https://elevenlabs.io/app/settings/api-keys" target="_blank" rel="noopener">elevenlabs.io/app/settings/api-keys</a> (bật quyền <strong>Text to Speech → Access</strong> và <strong>Voices → Read</strong>).</li>
+          <li>Gói Free chặn giọng thư viện (gây lỗi <code>HTTP 402</code>). Hãy vào mục <strong>Voices → Create a New Voice → Voice Design</strong> để tự tạo 1 giọng rồi dán <strong>Voice ID</strong> vào dưới đây (hoặc bấm <strong>Tải giọng</strong>).</li>
+        </ol>
+      </div>
+      <div class="form-group">
+        <label for="elApiKey">ElevenLabs API Key</label>
+        <input type="password" id="elApiKey" placeholder="sk_..." />
+      </div>
+      <div class="form-group">
+        <label for="elModel">Model</label>
+        <select id="elModel">
+          <option value="eleven_multilingual_v2">eleven_multilingual_v2 (Chuẩn mực, rõ chữ)</option>
+          <option value="eleven_flash_v2_5">eleven_flash_v2_5 (Nhanh, tiết kiệm credit)</option>
+          <option value="eleven_v3">eleven_v3</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="elVoiceSelect">Danh sách giọng trong tài khoản</label>
+        <div style="display:flex; gap:6px;">
+          <select id="elVoiceSelect" onchange="if(this.value) document.getElementById('elVoiceId').value = this.value">
+            <option value="">Bấm "Tải giọng" để lấy từ tài khoản</option>
+          </select>
+          <button type="button" class="btn-plain" onclick="loadElevenLabsVoices()" style="white-space:nowrap;">Tải giọng</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="elVoiceId">Voice ID</label>
+        <input type="text" id="elVoiceId" placeholder="Dán Voice ID tự tạo (Voice Design) của bạn..." />
+      </div>
+    </div>
+
+    <div id="openaiFields" style="display:none;">
+      <div class="api-guide-box">
+        <strong>Cách lấy OpenAI API Key:</strong>
+        <ol>
+          <li>Tạo key tại <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">platform.openai.com/api-keys</a> (cần nạp sẵn credit tối thiểu $5).</li>
+          <li>Copy chuỗi <code>sk-...</code> và dán vào ô bên dưới.</li>
+        </ol>
+      </div>
+      <div class="form-group">
+        <label for="oaApiKey">API Key</label>
+        <input type="password" id="oaApiKey" placeholder="sk-..." />
+      </div>
+      <div class="form-group">
+        <label for="oaBaseUrl">Base URL</label>
+        <input type="text" id="oaBaseUrl" value="https://api.openai.com/v1" />
+      </div>
+      <div class="form-group">
+        <label for="oaModel">Model</label>
+        <input type="text" id="oaModel" value="gpt-4o-mini-tts" />
+      </div>
+      <div class="form-group">
+        <label for="oaVoice">Giọng đọc</label>
+        <select id="oaVoice">
+          <option value="nova">nova</option>
+          <option value="coral">coral</option>
+          <option value="alloy">alloy</option>
+          <option value="sage">sage</option>
+          <option value="shimmer">shimmer</option>
+          <option value="onyx">onyx</option>
+          <option value="echo">echo</option>
+          <option value="fable">fable</option>
+          <option value="ash">ash</option>
+          <option value="ballad">ballad</option>
+          <option value="verse">verse</option>
+        </select>
+      </div>
+    </div>
+
+    <label class="checkbox-row">
+      <input type="checkbox" id="preferDictMp3" checked />
+      <span>Ưu tiên audio thu âm từ từ điển cho từ đơn (tiết kiệm API)</span>
+    </label>
+
+    <div class="modal-actions">
+      <button type="button" class="btn-action" onclick="testApiVoice()">Nghe thử</button>
+      <button type="button" class="btn-action primary" onclick="saveApiConfig()">Lưu</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const LOCAL_DICT = {
+  "information": { s: ["in", "for", "ma", "tion"], stress: 2, ipa: "/ˌɪn.fəˈmeɪ.ʃən/", pos: "Danh từ (n)", vi: "thông tin, kiến thức, tin tức", note: "Danh từ không đếm được (không thêm 's', không dùng 'an information'). Dùng 'a piece of information'.", rule: "Hậu tố -tion kéo trọng âm rơi vào âm tiết đứng ngay trước nó (ma)." },
+  "university": { s: ["u", "ni", "ver", "si", "ty"], stress: 2, ipa: "/ˌjuː.nɪˈvɜː.sə.ti/", pos: "Danh từ (n)", vi: "trường đại học", note: "Dù bắt đầu bằng chữ 'u', âm đầu phát âm là /j/ (phụ âm) nên dùng mạo từ 'a university', không dùng 'an'.", rule: "Từ kết thúc bằng -ty: trọng âm rơi vào âm tiết thứ 3 tính từ cuối lên (ver)." },
+  "comfortable": { s: ["comf", "ta", "ble"], stress: 0, ipa: "/ˈkʌmf.tə.bəl/", pos: "Tính từ (adj)", vi: "thoải mái, dễ chịu", note: "Không đọc thành 4 âm nặng mà nuốt âm 'or', đọc gọn 3 âm /ˈkʌmf.tə.bəl/.", rule: "Từ đặc biệt: 'or' bị nuốt âm trong giao tiếp tự nhiên (3 âm tiết), nhấn âm 1." },
+  "vegetable": { s: ["veg", "ta", "ble"], stress: 0, ipa: "/ˈvedʒ.tə.bəl/", pos: "Danh từ (n)", vi: "rau củ, thực vật", note: "Lỗi hay gặp: đọc thừa âm 'e' ở giữa. Cách đọc đúng chỉ có 3 âm tiết: VEG-ta-ble.", rule: "Từ đặc biệt: viết 4 âm nhưng đọc 3 âm tiết, trọng âm rơi vào âm 1." },
+  "chocolate": { s: ["choc", "late"], stress: 0, ipa: "/ˈtʃɒk.lət/", pos: "Danh từ (n)", vi: "sô-cô-la", note: "Chữ 'o' thứ hai bị nuốt hoàn toàn, chỉ đọc 2 âm tiết /ˈtʃɒk.lət/.", rule: "Từ đặc biệt: chỉ đọc 2 âm tiết, nhấn âm 1." },
+  "schedule": { s: ["sched", "ule"], stress: 0, ipa: "/ˈskedʒ.uːl/ (US) · /ˈʃedʒ.uːl/ (UK)", pos: "Danh từ / Động từ", vi: "lịch trình, thời khóa biểu, lên lịch", note: "Anh-Mỹ đọc âm đầu là /sk/, Anh-Anh đọc là /ʃ/.", rule: "Từ 2 âm tiết nhấn âm 1." },
+  "colleague": { s: ["col", "league"], stress: 0, ipa: "/ˈkɒl.iːɡ/", pos: "Danh từ (n)", vi: "đồng nghiệp", note: "Phân biệt: COL-league (đồng nghiệp, nhấn 1) vs col-LEGE (đại học/cao đẳng).", rule: "Danh từ 2 âm tiết nhấn âm 1." },
+  "receipt": { s: ["re", "ceipt"], stress: 1, ipa: "/rɪˈsiːt/", pos: "Danh từ (n)", vi: "hóa đơn, biên lai", note: "Chữ 'p' bị câm hoàn toàn. Đọc là /rɪˈsiːt/.", rule: "Ngoại lệ danh từ 2 âm tiết: tiền tố re- không nhấn, nhấn âm 2." },
+  "subtle": { s: ["sub", "tle"], stress: 0, ipa: "/ˈsʌt.əl/", pos: "Tính từ (adj)", vi: "tinh tế, khéo léo, khó nhận thấy", note: "Chữ 'b' bị câm hoàn toàn. Đọc là /ˈsʌt.əl/.", rule: "Tính từ 2 âm tiết nhấn âm 1." },
+  "necessary": { s: ["nec", "es", "sar", "y"], stress: 0, ipa: "/ˈnes.ə.ser.i/", pos: "Tính từ (adj)", vi: "cần thiết, thiết yếu", note: "Cấu trúc: It is necessary (for sb) to do sth.", rule: "Tính từ kết thúc bằng -ary thường nhấn âm tiết đầu tiên." },
+  "vocabulary": { s: ["vo", "cab", "u", "lar", "y"], stress: 1, ipa: "/vəˈkæb.jə.ler.i/", pos: "Danh từ (n)", vi: "từ vựng", note: "Thường dùng ở dạng không đếm được khi nói chung về vốn từ vựng.", rule: "Âm đầu đọc lướt /və/, nhấn mạnh vào âm tiết thứ 2 /ˈkæb/." },
+  "resilience": { s: ["re", "sil", "ience"], stress: 1, ipa: "/rɪˈzɪl.i.əns/", pos: "Danh từ (n)", vi: "khả năng phục hồi, sự kiên cường", note: "Từ vựng trình độ B2–C1 thường dùng trong IELTS.", rule: "Tiền tố re- không nhận trọng âm, nhấn âm 2." },
+  "determine": { s: ["de", "ter", "mine"], stress: 1, ipa: "/dɪˈtɜː.mɪn/", pos: "Động từ (v)", vi: "xác định, quyết tâm", note: "Âm cuối đọc /mɪn/, không đọc /maɪn/.", rule: "Tiền tố de- không nhận trọng âm, nhấn âm 2." },
+  "appreciate": { s: ["ap", "pre", "ci", "ate"], stress: 1, ipa: "/əˈpriː.ʃi.eɪt/", pos: "Động từ (v)", vi: "trân trọng, đánh giá cao, cảm kích", note: "Sau appreciate + V-ing / Danh từ (I appreciate your helping me).", rule: "Đuôi -ate (≥ 3 âm tiết): trọng âm lùi về âm thứ 3 từ cuối lên (pre)." },
+  "independent": { s: ["in", "de", "pen", "dent"], stress: 2, ipa: "/ˌɪn.dɪˈpen.dənt/", pos: "Tính từ (adj)", vi: "độc lập, tự lập", note: "Đi với giới từ 'of': independent of someone/something.", rule: "Tiền tố phủ định in- mang trọng âm phụ, trọng âm chính ở âm gốc (pen)." },
+  "characteristic": { s: ["char", "ac", "ter", "is", "tic"], stress: 3, ipa: "/ˌkær.ək.təˈrɪs.tɪk/", pos: "Danh từ / Tính từ", vi: "đặc điểm, đặc trưng", note: "Chữ 'ch' đọc là /k/.", rule: "Hậu tố -ic kéo trọng âm vào âm tiết ngay trước nó (is)." },
+  "economy": { s: ["e", "con", "o", "my"], stress: 1, ipa: "/ɪˈkɒn.ə.mi/", pos: "Danh từ (n)", vi: "nền kinh tế", note: "Phân biệt trọng âm: e-CON-o-my (âm 2) vs ec-o-NOM-ic (âm 3).", rule: "Trọng âm lùi về âm thứ 3 tính từ cuối lên (con)." },
+  "economic": { s: ["ec", "o", "nom", "ic"], stress: 2, ipa: "/ˌiː.kəˈnɒm.ɪk/", pos: "Tính từ (adj)", vi: "thuộc về kinh tế", note: "Phân biệt: economic (thuộc kinh tế) vs economical (tiết kiệm).", rule: "Hậu tố -ic kéo trọng âm vào âm tiết ngay trước nó (nom)." },
+  "photographic": { s: ["pho", "to", "graph", "ic"], stress: 2, ipa: "/ˌfəʊ.təˈɡræf.ɪk/", pos: "Tính từ (adj)", vi: "thuộc về nhiếp ảnh", note: "Dịch chuyển trọng âm: PHO-to-graph (1) → pho-TOG-ra-phy (2) → pho-to-GRAPH-ic (3).", rule: "Hậu tố -ic kéo trọng âm vào âm tiết đứng ngay trước nó (graph)." },
+  "photography": { s: ["pho", "tog", "ra", "phy"], stress: 1, ipa: "/fəˈtɒɡ.rə.fi/", pos: "Danh từ (n)", vi: "nghệ thuật nhiếp ảnh", note: "Âm tiết đầu đọc nhẹ /fə/, nhấn mạnh vào âm tiết thứ 2 /tɒɡ/.", rule: "Hậu tố -phy: trọng âm rơi vào âm thứ 3 từ cuối lên (tog)." },
+  "photograph": { s: ["pho", "to", "graph"], stress: 0, ipa: "/ˈfəʊ.tə.ɡrɑːf/", pos: "Danh từ / Động từ", vi: "bức ảnh / chụp ảnh", note: "Danh từ 3 âm tiết nhấn âm 1.", rule: "Danh từ 3 âm tiết dạng ghép: trọng âm rơi vào âm tiết đầu (pho)." },
+  "technology": { s: ["tech", "nol", "o", "gy"], stress: 1, ipa: "/tekˈnɒl.ə.dʒi/", pos: "Danh từ (n)", vi: "công nghệ, kỹ thuật", note: "Chữ 'ch' đọc là /k/, không đọc là /tʃ/.", rule: "Hậu tố -gy: trọng âm rơi vào âm tiết thứ 3 tính từ cuối lên (nol)." },
+  "entrepreneur": { s: ["en", "tre", "pre", "neur"], stress: 3, ipa: "/ˌɒn.trə.prəˈnɜːr/", pos: "Danh từ (n)", vi: "doanh nhân khởi nghiệp", note: "Từ mượn tiếng Pháp: nhấn mạnh ở âm cuối /ˈnɜːr/.", rule: "Từ gốc Pháp kết thúc bằng -eur nhận trọng âm ngay ở âm tiết cuối (neur)." },
+  "beautiful": { s: ["beau", "ti", "ful"], stress: 0, ipa: "/ˈbjuː.tɪ.fəl/", pos: "Tính từ (adj)", vi: "xinh đẹp, tốt đẹp", note: "Hậu tố -ful không mang trọng âm, đọc nhẹ /fəl/.", rule: "Hậu tố -ful không làm đổi trọng âm của từ gốc (beauty → nhấn âm 1)." },
+  "important": { s: ["im", "por", "tant"], stress: 1, ipa: "/ɪmˈpɔː.tənt/", pos: "Tính từ (adj)", vi: "quan trọng", note: "Cấu trúc phổ biến: It is important (for someone) to do something.", rule: "Tiền tố im- không nhận trọng âm; âm tiết giữa có nguyên âm dài nên nhấn âm 2 (por)." },
+  "education": { s: ["ed", "u", "ca", "tion"], stress: 2, ipa: "/ˌedʒ.uˈkeɪ.ʃən/", pos: "Danh từ (n)", vi: "sự giáo dục, nền giáo dục", note: "Chữ 'd' đọc thành âm /dʒ/ trước âm /u/.", rule: "Hậu tố -tion kéo trọng âm vào âm tiết ngay trước nó (ca)." },
+  "development": { s: ["de", "vel", "op", "ment"], stress: 1, ipa: "/dɪˈvel.əp.mənt/", pos: "Danh từ (n)", vi: "sự phát triển", note: "Nhấn âm 2: /dɪˈvel.əp.mənt/.", rule: "Hậu tố -ment không đổi trọng âm từ gốc de-VEL-op (nhấn âm 2)." },
+  "environment": { s: ["en", "vi", "ron", "ment"], stress: 1, ipa: "/ɪnˈvaɪ.rən.mənt/", pos: "Danh từ (n)", vi: "môi trường", note: "Luôn đi kèm mạo từ 'the' khi nói về môi trường tự nhiên: 'protect the environment'.", rule: "Chứa nguyên âm đôi /aɪ/ mạnh ở âm 2; đuôi -ment không nhận trọng âm." },
+  "employee": { s: ["em", "ploy", "ee"], stress: 2, ipa: "/ɪmˌplɔɪˈiː/", pos: "Danh từ (n)", vi: "nhân viên, người làm công", note: "Phân biệt: em-PLOY-er (ông chủ, nhấn 2) vs em-ploy-EE (nhân viên, nhấn 3).", rule: "Hậu tố -ee tự nhận trọng âm chính ở cuối từ." },
+  "engineer": { s: ["en", "gi", "neer"], stress: 2, ipa: "/ˌen.dʒɪˈnɪər/", pos: "Danh từ (n)", vi: "kỹ sư", note: "Dùng mạo từ 'an engineer'.", rule: "Hậu tố -eer tự nhận trọng âm chính ở cuối từ." },
+  "vietnamese": { s: ["vi", "et", "nam", "ese"], stress: 3, ipa: "/ˌvjet.nəˈmiːz/", pos: "Tính từ / Danh từ", vi: "thuộc Việt Nam / người Việt / tiếng Việt", note: "Danh từ tập hợp/số nhiều không thêm 's': 'the Vietnamese'.", rule: "Hậu tố -ese tự nhận trọng âm chính ở cuối từ." },
+  "dictionary": { s: ["dic", "tion", "ar", "y"], stress: 0, ipa: "/ˈdɪk.ʃən.ər.i/", pos: "Danh từ (n)", vi: "từ điển", note: "Anh-Mỹ đọc rõ 4 âm tiết, Anh-Anh thường nuốt nhẹ âm thứ 3.", rule: "Danh từ kết thúc bằng -ary thường nhấn âm tiết đầu tiên (ở giọng Anh-Mỹ)." },
+  "interesting": { s: ["in", "ter", "est", "ing"], stress: 0, ipa: "/ˈɪn.trəs.tɪŋ/", pos: "Tính từ (adj)", vi: "thú vị, hấp dẫn", note: "Phân biệt: interesting (gây thú vị - vật) vs interested (cảm thấy hứng thú - người).", rule: "Giữ trọng âm của từ gốc IN-ter-est (nhấn âm 1)." },
+  "restaurant": { s: ["res", "tau", "rant"], stress: 0, ipa: "/ˈres.tər.ɒnt/", pos: "Danh từ (n)", vi: "nhà hàng, quán ăn", note: "Trong tiếng Anh tự nhiên thường đọc gọn 2 âm /ˈres.trɒnt/.", rule: "Danh từ 3 âm tiết nhấn âm 1." },
+  "pronunciation": { s: ["pro", "nun", "ci", "a", "tion"], stress: 3, ipa: "/prəˌnʌn.siˈeɪ.ʃən/", pos: "Danh từ (n)", vi: "cách phát âm", note: "Động từ là pro-NOUNCE (/aʊ/), nhưng danh từ chuyển thành pro-nun-ci-A-tion (/ʌ/).", rule: "Đuôi -tion kéo trọng âm ngay trước nó (a)." },
+  "communication": { s: ["com", "mu", "ni", "ca", "tion"], stress: 3, ipa: "/kəˌmjuː.nɪˈkeɪ.ʃən/", pos: "Danh từ (n)", vi: "sự giao tiếp, truyền thông", note: "Thường đi với giới từ 'with': communication with someone.", rule: "Đuôi -tion kéo trọng âm ngay trước nó (ca)." },
+  "international": { s: ["in", "ter", "na", "tion", "al"], stress: 2, ipa: "/ˌɪn.təˈnæʃ.ən.əl/", pos: "Tính từ (adj)", vi: "quốc tế", note: "Nguyên âm biến đổi: NA-tion (/eɪ/) → inter-NA-tional (/æ/).", rule: "Giữ trọng âm chính của từ gốc NA-tion (âm na)." },
+  "responsibility": { s: ["re", "spon", "si", "bil", "i", "ty"], stress: 3, ipa: "/rɪˌspɒn.səˈbɪl.ə.ti/", pos: "Danh từ (n)", vi: "trách nhiệm", note: "Cụm từ chuẩn: take responsibility for (chịu trách nhiệm về).", rule: "Đuôi -ity kéo trọng âm vào âm tiết đứng ngay trước nó (bil)." },
+  "opportunity": { s: ["op", "por", "tu", "ni", "ty"], stress: 2, ipa: "/ˌɒp.əˈtʃuː.nə.ti/", pos: "Danh từ (n)", vi: "cơ hội, thời cơ", note: "Cụm từ chuẩn: seize/take an opportunity (nắm bắt cơ hội).", rule: "Đuôi -ity kéo trọng âm vào âm tiết ngay trước nó (tu)." },
+  "computer": { s: ["com", "pu", "ter"], stress: 1, ipa: "/kəmˈpjuː.tər/", pos: "Danh từ (n)", vi: "máy vi tính", note: "Âm đầu đọc nhẹ /kəm/, không đọc /kɒm/.", rule: "Âm tiết đầu 'com' đọc yếu /kəm/, âm tiết 2 chứa nguyên âm dài /juː/ nên nhận trọng âm." },
+  "hotel": { s: ["ho", "tel"], stress: 1, ipa: "/həʊˈtel/", pos: "Danh từ (n)", vi: "khách sạn", note: "Ngoại lệ quan trọng hay ra thi: KHÔNG nhấn âm 1.", rule: "Ngoại lệ danh từ 2 âm tiết: trọng âm rơi vào âm tiết thứ 2." },
+  "police": { s: ["po", "lice"], stress: 1, ipa: "/pəˈliːs/", pos: "Danh từ (n)", vi: "cảnh sát", note: "'The police' luôn đi với động từ số nhiều (The police are investigating...).", rule: "Ngoại lệ danh từ 2 âm tiết: âm 1 đọc lướt /pə/, nhấn âm 2." },
+  "machine": { s: ["ma", "chine"], stress: 1, ipa: "/məˈʃiːn/", pos: "Danh từ (n)", vi: "máy móc, thiết bị", note: "Chữ 'ch' đọc là /ʃ/, không đọc /tʃ/.", rule: "Ngoại lệ danh từ 2 âm tiết: nhấn âm 2." },
+  "open": { s: ["o", "pen"], stress: 0, ipa: "/ˈəʊ.pən/", pos: "Động từ / Tính từ", vi: "mở ra / cởi mở", note: "Ngoại lệ động từ 2 âm tiết nhấn âm 1.", rule: "Âm tiết 2 chứa /ə/ yếu nên trọng âm lùi về âm 1." },
+  "visit": { s: ["vis", "it"], stress: 0, ipa: "/ˈvɪz.ɪt/", pos: "Động từ / Danh từ", vi: "thăm viếng, chuyến thăm", note: "Không dùng giới từ 'to' sau động từ visit (visit someone).", rule: "Ngoại lệ động từ 2 âm tiết: nhấn âm 1." },
+  "happy": { s: ["hap", "py"], stress: 0, ipa: "/ˈhæp.i/", pos: "Tính từ (adj)", vi: "hạnh phúc, vui vẻ", note: "So sánh hơn: happier, so sánh nhất: the happiest.", rule: "Tính từ 2 âm tiết: trọng âm rơi vào âm tiết thứ 1." },
+  "begin": { s: ["be", "gin"], stress: 1, ipa: "/bɪˈɡɪn/", pos: "Động từ (v)", vi: "bắt đầu", note: "Bất quy tắc: begin – began – begun.", rule: "Động từ 2 âm tiết: trọng âm rơi vào âm tiết thứ 2." },
+  "decide": { s: ["de", "cide"], stress: 1, ipa: "/dɪˈsaɪd/", pos: "Động từ (v)", vi: "quyết định", note: "Cấu trúc: decide to do something (quyết định làm gì).", rule: "Động từ 2 âm tiết có nguyên âm đôi /aɪ/ ở âm cuối → nhấn âm 2." },
+  "believe": { s: ["be", "lieve"], stress: 1, ipa: "/bɪˈliːv/", pos: "Động từ (v)", vi: "tin tưởng", note: "Danh từ tương ứng: belief (nhấn âm 2).", rule: "Động từ 2 âm tiết → nhấn âm 2." },
+  "knowledge": { s: ["knowl", "edge"], stress: 0, ipa: "/ˈnɒl.ɪdʒ/", pos: "Danh từ (n)", vi: "kiến thức, sự hiểu biết", note: "Âm 'k' đầu câm. Là danh từ không đếm được.", rule: "Danh từ 2 âm tiết → nhấn âm 1." },
+  "language": { s: ["lan", "guage"], stress: 0, ipa: "/ˈlæŋ.ɡwɪdʒ/", pos: "Danh từ (n)", vi: "ngôn ngữ", note: "Đuôi '-guage' đọc là /ɡwɪdʒ/.", rule: "Danh từ 2 âm tiết → nhấn âm 1." },
+  "business": { s: ["busi", "ness"], stress: 0, ipa: "/ˈbɪz.nəs/", pos: "Danh từ (n)", vi: "kinh doanh, việc làm ăn", note: "Đọc chuẩn 2 âm: /ˈbɪz.nəs/ (không đọc 3 âm).", rule: "Từ đặc biệt: phát âm 2 âm tiết, nhấn âm 1." },
+  "wednesday": { s: ["wednes", "day"], stress: 0, ipa: "/ˈwenz.deɪ/", pos: "Danh từ (n)", vi: "thứ Tư", note: "Chữ 'd' thứ nhất bị câm, đọc 2 âm tiết /ˈwenz.deɪ/.", rule: "Từ đặc biệt: phát âm 2 âm tiết, nhấn âm 1." }
+};
+
+const HOMOGRAPHS = {
+  "record": { s: ["rec", "ord"], noun: { stress: 0, ipa: "/ˈrek.ɔːd/", vi: "hồ sơ, kỷ lục, đĩa hát" }, verb: { stress: 1, ipa: "/rɪˈkɔːd/", vi: "ghi âm, ghi chép" } },
+  "present": { s: ["pres", "ent"], noun: { stress: 0, ipa: "/ˈprez.ənt/", vi: "món quà, hiện tại (N/Adj)" }, verb: { stress: 1, ipa: "/prɪˈzent/", vi: "trình bày, tặng" } },
+  "project": { s: ["proj", "ect"], noun: { stress: 0, ipa: "/ˈprɒdʒ.ekt/", vi: "dự án" }, verb: { stress: 1, ipa: "/prəˈdʒekt/", vi: "dự báo, chiếu" } },
+  "object": { s: ["ob", "ject"], noun: { stress: 0, ipa: "/ˈɒb.dʒɪkt/", vi: "vật thể, đối tượng" }, verb: { stress: 1, ipa: "/əbˈdʒekt/", vi: "phản đối" } },
+  "import": { s: ["im", "port"], noun: { stress: 0, ipa: "/ˈɪm.pɔːt/", vi: "hàng nhập khẩu" }, verb: { stress: 1, ipa: "/ɪmˈpɔːt/", vi: "nhập khẩu" } },
+  "export": { s: ["ex", "port"], noun: { stress: 0, ipa: "/ˈek.spɔːt/", vi: "hàng xuất khẩu" }, verb: { stress: 1, ipa: "/ɪkˈspɔːt/", vi: "xuất khẩu" } },
+  "increase": { s: ["in", "crease"], noun: { stress: 0, ipa: "/ˈɪŋ.kriːs/", vi: "sự gia tăng" }, verb: { stress: 1, ipa: "/ɪnˈkriːs/", vi: "tăng lên" } },
+  "decrease": { s: ["de", "crease"], noun: { stress: 0, ipa: "/ˈdiː.kriːs/", vi: "sự sụt giảm" }, verb: { stress: 1, ipa: "/dɪˈkriːs/", vi: "giảm xuống" } },
+  "desert": { s: ["des", "ert"], noun: { stress: 0, ipa: "/ˈdez.ət/", vi: "sa mạc" }, verb: { stress: 1, ipa: "/dɪˈzɜːt/", vi: "bỏ rơi, đào ngũ" } },
+  "produce": { s: ["pro", "duce"], noun: { stress: 0, ipa: "/ˈprɒd.juːs/", vi: "nông sản" }, verb: { stress: 1, ipa: "/prəˈdjuːs/", vi: "sản xuất" } },
+  "permit": { s: ["per", "mit"], noun: { stress: 0, ipa: "/ˈpɜː.mɪt/", vi: "giấy phép" }, verb: { stress: 1, ipa: "/pəˈmɪt/", vi: "cho phép" } },
+  "progress": { s: ["prog", "ress"], noun: { stress: 0, ipa: "/ˈprɒɡ.res/", vi: "sự tiến bộ" }, verb: { stress: 1, ipa: "/prəˈɡres/", vi: "tiến triển" } },
+  "rebel": { s: ["reb", "el"], noun: { stress: 0, ipa: "/ˈreb.əl/", vi: "kẻ nổi loạn" }, verb: { stress: 1, ipa: "/rɪˈbel/", vi: "nổi loạn" } },
+  "suspect": { s: ["sus", "pect"], noun: { stress: 0, ipa: "/ˈsʌs.pekt/", vi: "nghi phạm" }, verb: { stress: 1, ipa: "/səˈspekt/", vi: "nghi ngờ" } },
+  "conflict": { s: ["con", "flict"], noun: { stress: 0, ipa: "/ˈkɒn.flɪkt/", vi: "xung đột" }, verb: { stress: 1, ipa: "/kənˈflɪkt/", vi: "mâu thuẫn với" } },
+  "contrast": { s: ["con", "trast"], noun: { stress: 0, ipa: "/ˈkɒn.trɑːst/", vi: "sự tương phản" }, verb: { stress: 1, ipa: "/kənˈtrɑːst/", vi: "đối chiếu" } }
+};
+
+const POS_VI_MAP = {
+  "noun": "Danh từ (n)",
+  "verb": "Động từ (v)",
+  "adjective": "Tính từ (adj)",
+  "adverb": "Trạng từ (adv)",
+  "preposition": "Giới từ (prep)",
+  "conjunction": "Liên từ (conj)",
+  "pronoun": "Đại từ (pron)",
+  "interjection": "Thán từ (interj)",
+  "determiner": "Hạn định từ (det)",
+  "exclamation": "Thán từ"
+};
+
+function translatePosToVi(pos) {
+  const key = (pos || '').toLowerCase();
+  return POS_VI_MAP[key] ? `${POS_VI_MAP[key]} — ${pos}` : pos;
+}
+
+const storedViCache = JSON.parse(localStorage.getItem('em_vi_cache') || '{}');
+const viTranslationCache = new Map(Object.entries(storedViCache));
+const dictApiCache = new Map();
+
+function persistViCache() {
+  try {
+    const entries = Array.from(viTranslationCache.entries()).slice(-200);
+    localStorage.setItem('em_vi_cache', JSON.stringify(Object.fromEntries(entries)));
+  } catch (e) {}
+}
+
+async function fetchDictEntry(word) {
+  if (dictApiCache.has(word)) return dictApiCache.get(word);
+  try {
+    const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`);
+    const data = res.ok ? await res.json() : null;
+    const entry = (data && data[0]) ? data[0] : null;
+    dictApiCache.set(word, entry);
+    return entry;
+  } catch (e) {
+    return null;
+  }
+}
+
+async function translateViaGoogleFallback(clean) {
+  try {
+    const res = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=vi&dt=t&q=${encodeURIComponent(clean)}`);
+    if (!res.ok) return '';
+    const data = await res.json();
+    if (!Array.isArray(data) || !Array.isArray(data[0])) return '';
+    const joined = data[0].map(seg => (seg && seg[0]) ? seg[0] : '').join('').trim();
+    if (!joined || joined.toLowerCase() === clean.toLowerCase()) return '';
+    return joined;
+  } catch (err) {
+    return '';
+  }
+}
+
+async function translateEnToVi(text, collectVariants = false) {
+  const clean = (text || '').trim();
+  if (!clean) return '';
+  const cacheKey = `${collectVariants ? 'v' : 's'}|${clean}`;
+  if (viTranslationCache.has(cacheKey)) return viTranslationCache.get(cacheKey);
+
+  let out = '';
+  for (let attempt = 0; attempt < 2 && !out; attempt++) {
+    try {
+      const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(clean)}&langpair=en|vi`);
+      if (res.status === 429 && attempt === 0) {
+        await new Promise(r => setTimeout(r, 550));
+        continue;
+      }
+      if (res.ok) {
+        const data = await res.json();
+        if (data.responseStatus === 200 && data.responseData && data.responseData.translatedText) {
+          const main = data.responseData.translatedText.trim();
+          const isValidMain = main && !main.includes('MYMEMORY WARNING') && main.toLowerCase() !== clean.toLowerCase();
+
+          if (collectVariants && Array.isArray(data.matches)) {
+            const variants = isValidMain ? [main] : [];
+            for (const m of data.matches) {
+              if (m.translation && typeof m.translation === 'string') {
+                const t = m.translation.trim();
+                if (t && !t.includes('MYMEMORY WARNING') && t.toLowerCase() !== clean.toLowerCase() && t.length < 40 && !variants.some(v => v.toLowerCase() === t.toLowerCase())) {
+                  variants.push(t);
+                  if (variants.length >= 3) break;
+                }
+              }
+            }
+            out = variants.join(' · ');
+          } else if (isValidMain) {
+            out = main;
+          }
+        }
+      }
+    } catch (err) {}
+    break;
+  }
+
+  if (!out) {
+    out = await translateViaGoogleFallback(clean);
+  }
+
+  if (out) {
+    viTranslationCache.set(cacheKey, out);
+    persistViCache();
+  }
+  return out;
+}
+
+/* ====== Tải toàn bộ danh sách từ english.txt từ web ====== */
+let remoteWordList = [];
+let remoteWordSet = new Set();
+let remoteWordStatus = 'loading';
+let activeLookupState = null;
+let batchItems = [];
+
+fetch('https://raw.githubusercontent.com/meetDeveloper/freeDictionaryAPI/master/meta/wordList/english.txt')
+  .then(r => (r.ok ? r.text() : ''))
+  .then(txt => {
+    if (txt) {
+      remoteWordList = txt.split(/\r?\n/).map(w => w.trim().toLowerCase()).filter(Boolean);
+      remoteWordSet = new Set(remoteWordList);
+      remoteWordStatus = 'ready';
+    } else {
+      remoteWordStatus = 'error';
+    }
+  })
+  .catch(() => {
+    remoteWordStatus = 'error';
+  })
+  .finally(() => {
+    if (activeLookupState) {
+      activeLookupState.inWordList = remoteWordStatus === 'ready' ? remoteWordSet.has(activeLookupState.word) : null;
+      renderLookupCard(activeLookupState);
+    }
+    if (batchItems.length) {
+      batchItems.forEach(item => {
+        item.inWordList = remoteWordStatus === 'ready' ? remoteWordSet.has(item.word) : null;
+      });
+      renderBatchTable();
+    }
+  });
+
+function smartSyllabify(rawWord) {
+  const word = rawWord.toLowerCase().replace(/[^a-z]/g, '');
+  if (!word) return [];
+  if (word.length <= 3) return [word];
+
+  let w = word;
+  const suffixTokens = [];
+  const fixedSuffixes = [
+    'tional', 'ation', 'ition', 'tion', 'sion', 'cian', 'tious', 'cious',
+    'ible', 'able', 'ment', 'ness', 'less', 'ful', 'ing', 'ical', 'logy', 'graphy'
+  ];
+
+  let changed = true;
+  while (changed && w.length > 4) {
+    changed = false;
+    for (const suf of fixedSuffixes) {
+      if (w.endsWith(suf) && w.length - suf.length >= 2) {
+        if (suf === 'tional') suffixTokens.unshift('tion', 'al');
+        else if (suf === 'ation') suffixTokens.unshift('a', 'tion');
+        else if (suf === 'ition') suffixTokens.unshift('i', 'tion');
+        else if (suf === 'ical') suffixTokens.unshift('i', 'cal');
+        else if (suf === 'ible' || suf === 'able') suffixTokens.unshift(suf.slice(0, 1), 'ble');
+        else suffixTokens.unshift(suf);
+        w = w.slice(0, -suf.length);
+        changed = true;
+        break;
+      }
+    }
+  }
+
+  const coreSyllables = splitCoreSyllables(w);
+  const combined = [...coreSyllables, ...suffixTokens].filter(Boolean);
+  return combined.length > 0 ? combined : [word];
+}
+
+function splitCoreSyllables(w) {
+  if (w.length <= 3) return [w];
+
+  let tailLe = '';
+  if (/[^aeiouy]le$/.test(w) && w.length > 3) {
+    tailLe = w.slice(-3);
+    w = w.slice(0, -3);
+  }
+
+  const hasTrailingSilentE = /[^aeiouy]e$/.test(w) && /[aeiouy].*[^aeiouy]e$/.test(w) && !/(ee|ie|ye|oe|ue)$/.test(w);
+  const vowels = 'aeiouy';
+  const digraphs = new Set(['ai','au','aw','ay','ea','ee','ei','eu','ew','ey','ie','oa','oe','oi','oo','ou','ow','oy','ui']);
+  const onsets = new Set(['bl','br','ch','cl','cr','dr','fl','fr','gl','gr','ph','pl','pr','sc','sh','sk','sl','sm','sn','sp','st','sw','th','tr','tw','wh','wr','qu']);
+
+  const nuclei = [];
+  let i = 0;
+  const limit = hasTrailingSilentE ? w.length - 1 : w.length;
+  while (i < limit) {
+    if (vowels.includes(w[i])) {
+      let start = i;
+      i += (i + 1 < limit && digraphs.has(w.slice(i, i + 2))) ? 2 : 1;
+      nuclei.push({ start, end: i });
+    } else {
+      i++;
+    }
+  }
+
+  if (nuclei.length <= 1) {
+    const res = [w];
+    if (tailLe) res.push(tailLe);
+    return res;
+  }
+
+  const splitPoints = [0];
+  for (let k = 0; k < nuclei.length - 1; k++) {
+    const cStart = nuclei[k].end;
+    const cEnd = nuclei[k + 1].start;
+    const consonants = w.slice(cStart, cEnd);
+
+    if (consonants.length <= 1) splitPoints.push(cStart);
+    else if (consonants.length === 2) splitPoints.push(onsets.has(consonants) ? cStart : cStart + 1);
+    else {
+      const lastTwo = consonants.slice(-2);
+      splitPoints.push(onsets.has(lastTwo) ? cEnd - 2 : cStart + 1);
+    }
+  }
+  splitPoints.push(w.length);
+
+  const result = [];
+  for (let k = 0; k < splitPoints.length - 1; k++) {
+    result.push(w.slice(splitPoints[k], splitPoints[k + 1]));
+  }
+  if (tailLe) result.push(tailLe);
+  return result.filter(Boolean);
+}
+
+function predictStressHeuristic(word, syllables) {
+  const w = word.toLowerCase();
+  const n = syllables.length;
+  if (n <= 1) return { index: 0, rule: "Từ có 1 âm tiết nên trọng âm rơi ngay vào chính nó." };
+
+  if (/(ee|eer|ese|ette|oon|aire|esque|eur)$/.test(w)) {
+    return { index: n - 1, rule: "Hậu tố đặc biệt (-ee, -eer, -ese, -ette, -oon, -aire, -eur) tự nhận trọng âm ở âm tiết cuối." };
+  }
+
+  if (/(tion|sion|cian|ic|ical|ian|ial|ious|eous|ity|ety)$/.test(w)) {
+    if (/(ity|ety)$/.test(w)) {
+      return { index: Math.max(0, n - 3), rule: "Từ kết thúc bằng -ity / -ety: trọng âm rơi vào âm tiết thứ 3 tính từ cuối lên." };
+    }
+    const offset = /(ical)$/.test(w) ? 3 : 2;
+    return { index: Math.max(0, n - offset), rule: "Hậu tố nhóm (-tion, -sion, -ic, -ian, -ial, -ious) kéo trọng âm rơi vào âm tiết ngay trước hậu tố." };
+  }
+
+  if (n >= 3 && /(cy|ty|phy|gy|al|ize|ise|ate)$/.test(w)) {
+    return { index: Math.max(0, n - 3), rule: "Hậu tố nhóm (-cy, -ty, -phy, -gy, -al, -ize, -ate): trọng âm lùi về âm tiết thứ 3 tính từ cuối lên." };
+  }
+
+  if (n === 2) {
+    if (/^(be|re|de|in|im|un|dis|ex|pro|pre|con|com|ad|ap|at|su|sub|ob|per)/.test(w)) {
+      return { index: 1, rule: "Từ 2 âm tiết bắt đầu bằng tiền tố phổ biến (be-, re-, de-, in-, con-, pre-...) thường nhấn âm tiết thứ 2 (nếu là động từ/giới từ)." };
+    }
+    return { index: 0, rule: "Đa số danh từ và tính từ 2 âm tiết có trọng âm rơi vào âm tiết thứ 1." };
+  }
+
+  if (/^(under|over|inter|super|counter)/.test(w) && n >= 3) {
+    return { index: n - 1, rule: "Từ có tiền tố 2 âm tiết (under-, over-, inter-...) dạng động từ thường nhấn vào âm tiết gốc phía sau." };
+  }
+
+  if (/^(un|in|im|dis|re|mis)/.test(w) && n >= 3) {
+    return { index: 1, rule: "Tiền tố phủ định/lặp lại (un-, im-, dis-, re-...) không nhận trọng âm; trọng âm rơi vào âm gốc phía sau." };
+  }
+
+  return { index: 0, rule: "Từ đa âm tiết không có hậu tố đặc biệt thường nhấn vào âm tiết đầu tiên (hoặc thứ 3 từ cuối lên)." };
+}
+
+function hasPrimaryStressMark(ipa) {
+  return Boolean(ipa && /[ˈ'ʹ′’‘ʼ]/.test(ipa));
+}
+
+function extractBestIpa(entry) {
+  if (!entry) return '';
+  const accent = document.getElementById('accentSelect').value;
+  const tag = accent === 'en-US' ? '-us' : (accent === 'en-GB' ? '-uk' : '-au');
+  const phonetics = Array.isArray(entry.phonetics) ? entry.phonetics : [];
+
+  const regionMatch = phonetics.find(p => p.text && p.audio && p.audio.includes(tag) && hasPrimaryStressMark(p.text));
+  if (regionMatch) return regionMatch.text;
+
+  const regionAny = phonetics.find(p => p.text && p.audio && p.audio.includes(tag));
+  if (regionAny) return regionAny.text;
+
+  if (entry.phonetic && hasPrimaryStressMark(entry.phonetic)) return entry.phonetic;
+
+  const anyStress = phonetics.find(p => p.text && hasPrimaryStressMark(p.text));
+  if (anyStress) return anyStress.text;
+
+  return entry.phonetic || (phonetics.find(p => p.text)?.text) || '';
+}
+
+function countIpaSyllables(ipaChunk) {
+  if (!ipaChunk) return 0;
+  const parts = ipaChunk.split(/[.ˌ]+/).filter(Boolean);
+  let total = 0;
+  for (const part of parts) {
+    const normalized = part
+      .replace(/(eɪ|aɪ|ɔɪ|aʊ|oʊ|əʊ|ɪə|eə|ʊə|ɛə|ɑɪ|æʊ|ɔʊ|æɪ)/g, ' V ')
+      .replace(/[iyɨʉɯuɪʏʊeøɘɵɤoəɛœɜɞʌɔæɐaɶɑɒɚɝᵻᵿ][ːˑ\u0300-\u036f]*/g, ' V ');
+    const matches = normalized.match(/\bV\b/g);
+    if (matches && matches.length) {
+      total += matches.length;
+    } else if (/[lmnŋr]\u0329/i.test(part)) {
+      total += 1;
+    }
+  }
+  return total;
+}
+
+function alignStressWithIPA(ipa, syllables) {
+  if (!ipa || syllables.length <= 1) return null;
+  let firstIpa = ipa.split(/[·;]/)[0];
+  if (!firstIpa.includes('ˈ')) {
+    firstIpa = firstIpa.replace(/['ʹ′’‘ʼ]/g, 'ˈ');
+  }
+  firstIpa = firstIpa.replace(/,/g, 'ˌ');
+
+  const clean = firstIpa.replace(/[\/\[\]\s()]/g, '');
+  const primaryIdx = clean.indexOf('ˈ');
+  if (primaryIdx === -1) return null;
+
+  const before = clean.slice(0, primaryIdx);
+  if (!before) return 0;
+
+  const sylBefore = countIpaSyllables(before);
+  return Math.min(syllables.length - 1, sylBefore);
+}
+
+let availableVoices = [];
+let activeAudio = null;
+let speechQueueTimer = null;
+let activeFetchController = null;
+let batchSpeakActive = false;
+let currentWordAudioMap = {};
+const ttsAudioCache = new Map();
+
+let apiConfig = JSON.parse(localStorage.getItem('em_api_config') || 'null') || {
+  provider: 'browser',
+  elApiKey: '',
+  elModel: 'eleven_multilingual_v2',
+  elVoiceId: '',
+  oaApiKey: '',
+  oaBaseUrl: 'https://api.openai.com/v1',
+  oaModel: 'gpt-4o-mini-tts',
+  oaVoice: 'nova',
+  preferDictMp3: true
+};
+
+function showToast(msg, duration = 3000) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(el._timer);
+  el._timer = setTimeout(() => el.classList.remove('show'), duration);
+}
+
+function updateApiBadge() {
+  const dot = document.getElementById('apiStatusDot');
+  const active = (apiConfig.provider === 'elevenlabs' && apiConfig.elApiKey && apiConfig.elVoiceId) ||
+                 (apiConfig.provider === 'openai' && apiConfig.oaApiKey);
+  dot.classList.toggle('active', Boolean(active));
+  updateVoiceStatus();
+}
+
+function toggleProviderFields() {
+  const provider = document.getElementById('apiProvider').value;
+  document.getElementById('elevenlabsFields').style.display = provider === 'elevenlabs' ? 'block' : 'none';
+  document.getElementById('openaiFields').style.display = provider === 'openai' ? 'block' : 'none';
+}
+
+function openApiModal() {
+  document.getElementById('apiProvider').value = apiConfig.provider;
+  document.getElementById('elApiKey').value = apiConfig.elApiKey || '';
+  document.getElementById('elModel').value = apiConfig.elModel || 'eleven_multilingual_v2';
+  document.getElementById('elVoiceId').value = apiConfig.elVoiceId || '';
+  document.getElementById('oaApiKey').value = apiConfig.oaApiKey || '';
+  document.getElementById('oaBaseUrl').value = apiConfig.oaBaseUrl || 'https://api.openai.com/v1';
+  document.getElementById('oaModel').value = apiConfig.oaModel || 'gpt-4o-mini-tts';
+  document.getElementById('oaVoice').value = apiConfig.oaVoice || 'nova';
+  document.getElementById('preferDictMp3').checked = apiConfig.preferDictMp3 !== false;
+  toggleProviderFields();
+  document.getElementById('apiModal').classList.add('open');
+}
+
+function closeApiModal() {
+  document.getElementById('apiModal').classList.remove('open');
+}
+
+function readModalConfig() {
+  return {
+    provider: document.getElementById('apiProvider').value,
+    elApiKey: document.getElementById('elApiKey').value.trim(),
+    elModel: document.getElementById('elModel').value,
+    elVoiceId: document.getElementById('elVoiceId').value.trim(),
+    oaApiKey: document.getElementById('oaApiKey').value.trim(),
+    oaBaseUrl: (document.getElementById('oaBaseUrl').value.trim() || 'https://api.openai.com/v1').replace(/\/+$/, ''),
+    oaModel: document.getElementById('oaModel').value.trim() || 'gpt-4o-mini-tts',
+    oaVoice: document.getElementById('oaVoice').value,
+    preferDictMp3: document.getElementById('preferDictMp3').checked
+  };
+}
+
+function saveApiConfig() {
+  apiConfig = readModalConfig();
+  localStorage.setItem('em_api_config', JSON.stringify(apiConfig));
+  updateApiBadge();
+  closeApiModal();
+  showToast('Đã lưu cấu hình.');
+}
+
+async function loadElevenLabsVoices() {
+  const key = document.getElementById('elApiKey').value.trim();
+  if (!key) { showToast('Vui lòng nhập API Key trước.'); return; }
+  showToast('Đang tải danh sách giọng...');
+  try {
+    const res = await fetch('https://api.elevenlabs.io/v1/voices', {
+      headers: { 'xi-api-key': key }
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    const sel = document.getElementById('elVoiceSelect');
+    if (data.voices && data.voices.length) {
+      const sorted = [...data.voices].sort((a, b) => {
+        const aFree = (a.category === 'generated' || a.category === 'cloned') ? 1 : 0;
+        const bFree = (b.category === 'generated' || b.category === 'cloned') ? 1 : 0;
+        return bFree - aFree;
+      });
+      sel.innerHTML = sorted.map(v => {
+        const isFreeOk = v.category === 'generated' || v.category === 'cloned';
+        const tag = isFreeOk ? ' [Tự tạo - Dùng được Free]' : ` [${v.category || 'library'}]`;
+        return `<option value="${escapeHtml(v.voice_id)}">${escapeHtml(v.name + tag)}</option>`;
+      }).join('');
+      const currentId = document.getElementById('elVoiceId').value.trim();
+      if (sorted.some(v => v.voice_id === currentId)) sel.value = currentId;
+      else document.getElementById('elVoiceId').value = sel.value;
+      showToast(`Đã tải ${sorted.length} giọng.`);
+    }
+  } catch (err) {
+    showToast('Không tải được danh sách giọng (kiểm tra quyền Voices: Read).');
+  }
+}
+
+async function testApiVoice() {
+  const prev = apiConfig;
+  apiConfig = readModalConfig();
+  if (apiConfig.provider === 'elevenlabs' && !apiConfig.elVoiceId) {
+    showToast('Vui lòng nhập Voice ID tự tạo (Voice Design) trước khi nghe thử.');
+    apiConfig = prev;
+    return;
+  }
+  await speakText('Hello. This is a pronunciation check.');
+  apiConfig = prev;
+}
+
+function scoreVoiceNaturalness(voice) {
+  const name = voice.name.toLowerCase();
+  if (name.includes('natural') || name.includes('neural')) return 100;
+  if (name.includes('google')) return 80;
+  if (['samantha', 'daniel', 'karen', 'ava', 'aria', 'jenny', 'guy', 'sonia', 'ryan', 'libby'].some(k => name.includes(k))) return 70;
+  if (name.includes('premium') || name.includes('enhanced')) return 60;
+  if (name.includes('david') || name.includes('zira') || name.includes('mark')) return 20;
+  return 40;
+}
+
+function populateVoiceSelect() {
+  const voiceSelect = document.getElementById('voiceSelect');
+  const langCode = document.getElementById('accentSelect').value.toLowerCase();
+  if (!availableVoices.length) {
+    voiceSelect.innerHTML = `<option value="">Mặc định</option>`;
+    updateVoiceStatus();
+    return;
+  }
+
+  let matches = availableVoices.filter(v => v.lang.replace('_', '-').toLowerCase().startsWith(langCode));
+  if (!matches.length) matches = availableVoices.filter(v => v.lang.toLowerCase().startsWith('en'));
+  matches.sort((a, b) => scoreVoiceNaturalness(b) - scoreVoiceNaturalness(a));
+
+  const prevSelected = localStorage.getItem(`em_voice_${langCode}`) || '';
+  voiceSelect.innerHTML = matches.map(v => {
+    const shortName = v.name.replace('Microsoft ', '').replace(' Online (Natural)', ' (Natural)').replace(' - English (United States)', '').replace(' - English (United Kingdom)', '');
+    return `<option value="${escapeHtml(v.name)}">${escapeHtml(shortName)}</option>`;
+  }).join('');
+
+  if (prevSelected && matches.some(v => v.name === prevSelected)) voiceSelect.value = prevSelected;
+  else if (matches.length) voiceSelect.value = matches[0].name;
+  updateVoiceStatus();
+}
+
+function loadVoices() {
+  if (!('speechSynthesis' in window)) return;
+  availableVoices = window.speechSynthesis.getVoices();
+  populateVoiceSelect();
+}
+if ('speechSynthesis' in window) {
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function getSelectedVoice() {
+  const voiceName = document.getElementById('voiceSelect').value;
+  if (voiceName) {
+    const found = availableVoices.find(v => v.name === voiceName);
+    if (found) return found;
+  }
+  const lang = document.getElementById('accentSelect').value.toLowerCase();
+  return availableVoices.find(v => v.lang.replace('_', '-').toLowerCase().startsWith(lang)) || availableVoices.find(v => v.lang.toLowerCase().startsWith('en')) || null;
+}
+
+function updateVoiceStatus() {
+  const tag = document.getElementById('voiceInfoTag');
+  if (!tag) return;
+  if (apiConfig.provider === 'elevenlabs' && apiConfig.elApiKey && apiConfig.elVoiceId) {
+    tag.textContent = `Nguồn: ElevenLabs (${apiConfig.elModel})`;
+    return;
+  }
+  if (apiConfig.provider === 'openai' && apiConfig.oaApiKey) {
+    tag.textContent = `Nguồn: OpenAI (${apiConfig.oaModel} / ${apiConfig.oaVoice})`;
+    return;
+  }
+  const voice = getSelectedVoice();
+  tag.textContent = voice ? `Giọng thiết bị: ${voice.name}` : 'Giọng hệ thống mặc định';
+}
+
+document.getElementById('accentSelect').addEventListener('change', populateVoiceSelect);
+document.getElementById('voiceSelect').addEventListener('change', () => {
+  const langCode = document.getElementById('accentSelect').value.toLowerCase();
+  localStorage.setItem(`em_voice_${langCode}`, document.getElementById('voiceSelect').value);
+  updateVoiceStatus();
+});
+
+const autoSpeakToggle = document.getElementById('autoSpeakToggle');
+const savedAutoSpeak = localStorage.getItem('em_autospeak');
+if (savedAutoSpeak !== null) autoSpeakToggle.checked = savedAutoSpeak === 'true';
+autoSpeakToggle.addEventListener('change', () => {
+  localStorage.setItem('em_autospeak', String(autoSpeakToggle.checked));
+});
+
+function stopSpeaking() {
+  batchSpeakActive = false;
+  document.querySelectorAll('table.batch-table tr.is-speaking').forEach(r => r.classList.remove('is-speaking'));
+  if (activeFetchController) {
+    activeFetchController.abort();
+    activeFetchController = null;
+  }
+  if (speechQueueTimer) {
+    clearTimeout(speechQueueTimer);
+    speechQueueTimer = null;
+  }
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  if (activeAudio) {
+    activeAudio.pause();
+    activeAudio = null;
+  }
+}
+
+function cacheAudioBlobUrl(key, blob) {
+  if (ttsAudioCache.size >= 50) {
+    const firstKey = ttsAudioCache.keys().next().value;
+    URL.revokeObjectURL(ttsAudioCache.get(firstKey));
+    ttsAudioCache.delete(firstKey);
+  }
+  const url = URL.createObjectURL(blob);
+  ttsAudioCache.set(key, url);
+  return url;
+}
+
+function playBlobUrl(url, rate = 1) {
+  const audio = new Audio(url);
+  audio.playbackRate = rate;
+  audio.preservesPitch = true;
+  activeAudio = audio;
+  return audio.play();
+}
+
+async function speakViaApi(text, speed) {
+  const cfg = apiConfig;
+  const controller = new AbortController();
+  activeFetchController = controller;
+
+  if (cfg.provider === 'elevenlabs' && cfg.elApiKey && cfg.elVoiceId) {
+    const apiSpeed = Math.min(1.2, Math.max(0.7, speed));
+    const playbackAdjust = speed < 0.7 ? speed / 0.7 : 1;
+    const cacheKey = `el|${cfg.elVoiceId}|${cfg.elModel}|${apiSpeed}|${text}`;
+
+    if (ttsAudioCache.has(cacheKey)) {
+      await playBlobUrl(ttsAudioCache.get(cacheKey), playbackAdjust);
+      return true;
+    }
+
+    showToast('Đang tải âm thanh...');
+    const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(cfg.elVoiceId)}?output_format=mp3_44100_128`, {
+      method: 'POST',
+      signal: controller.signal,
+      headers: {
+        'Content-Type': 'application/json',
+        'xi-api-key': cfg.elApiKey
+      },
+      body: JSON.stringify({
+        text,
+        model_id: cfg.elModel,
+        voice_settings: { stability: 0.5, similarity_boost: 0.75, speed: apiSpeed }
+      })
+    });
+    if (res.status === 402) throw new Error('402_FREE_LIBRARY');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const blob = await res.blob();
+    const url = cacheAudioBlobUrl(cacheKey, blob);
+    await playBlobUrl(url, playbackAdjust);
+    return true;
+  }
+
+  if (cfg.provider === 'openai' && cfg.oaApiKey) {
+    const cacheKey = `oa|${cfg.oaBaseUrl}|${cfg.oaModel}|${cfg.oaVoice}|${speed}|${text}`;
+    if (ttsAudioCache.has(cacheKey)) {
+      await playBlobUrl(ttsAudioCache.get(cacheKey), 1);
+      return true;
+    }
+
+    showToast('Đang tải âm thanh...');
+    const res = await fetch(`${cfg.oaBaseUrl}/audio/speech`, {
+      method: 'POST',
+      signal: controller.signal,
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${cfg.oaApiKey}`
+      },
+      body: JSON.stringify({
+        model: cfg.oaModel,
+        input: text,
+        voice: cfg.oaVoice,
+        speed: speed
+      })
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const blob = await res.blob();
+    const url = cacheAudioBlobUrl(cacheKey, blob);
+    await playBlobUrl(url, 1);
+    return true;
+  }
+
+  return false;
+}
+
+function speakViaBrowser(text, speed) {
+  if (!('speechSynthesis' in window)) {
+    alert('Trình duyệt không hỗ trợ Web Speech API.');
+    return;
+  }
+  const lang = document.getElementById('accentSelect').value;
+  const voice = getSelectedVoice();
+  const sentences = text.match(/[^.!?\n]+[.!?\n]*/g) || [text];
+  const cleanSentences = sentences.map(s => s.trim()).filter(Boolean);
+
+  let idx = 0;
+  function speakNext() {
+    if (idx >= cleanSentences.length) return;
+    const utter = new SpeechSynthesisUtterance(cleanSentences[idx]);
+    utter.lang = lang;
+    if (voice) utter.voice = voice;
+    utter.rate = speed;
+    utter.pitch = 1.0;
+    utter.onend = () => {
+      idx++;
+      if (idx < cleanSentences.length) speechQueueTimer = setTimeout(speakNext, 180);
+    };
+    window.speechSynthesis.speak(utter);
+  }
+  speakNext();
+}
+
+async function speakText(text, customRate = null) {
+  if (!text) return;
+  stopSpeaking();
+  const speed = customRate || parseFloat(document.getElementById('speedSelect').value);
+  const useApi = (apiConfig.provider === 'elevenlabs' && apiConfig.elApiKey && apiConfig.elVoiceId) ||
+                 (apiConfig.provider === 'openai' && apiConfig.oaApiKey);
+
+  if (useApi) {
+    try {
+      const ok = await speakViaApi(text, speed);
+      if (ok) return;
+    } catch (err) {
+      if (err.name === 'AbortError') return;
+      if (err.message === '402_FREE_LIBRARY') {
+        showToast('Lỗi 402: Gói Free ElevenLabs cần Voice ID tự tạo (Voice Design).', 4200);
+      } else {
+        showToast(`Lỗi API (${err.message}), dùng giọng thiết bị.`);
+      }
+    }
+  }
+  speakViaBrowser(text, speed);
+}
+
+function speakWordNatural(word, customRate = null) {
+  const accent = document.getElementById('accentSelect').value;
+  const speed = customRate || parseFloat(document.getElementById('speedSelect').value);
+
+  let audioUrl = null;
+  if (accent === 'en-US') audioUrl = currentWordAudioMap.us || currentWordAudioMap.any;
+  else if (accent === 'en-GB') audioUrl = currentWordAudioMap.uk || currentWordAudioMap.any;
+  else audioUrl = currentWordAudioMap.au || currentWordAudioMap.any;
+
+  const hasApi = (apiConfig.provider === 'elevenlabs' && apiConfig.elApiKey && apiConfig.elVoiceId) ||
+                 (apiConfig.provider === 'openai' && apiConfig.oaApiKey);
+
+  if (audioUrl && !/\s/.test(word) && (apiConfig.preferDictMp3 !== false || !hasApi)) {
+    stopSpeaking();
+    const audio = new Audio(audioUrl);
+    audio.playbackRate = speed;
+    audio.preservesPitch = true;
+    activeAudio = audio;
+    audio.onerror = () => speakText(word, customRate);
+    audio.play().catch(() => speakText(word, customRate));
+  } else {
+    speakText(word, customRate);
+  }
+}
+
+function playAudioUrl(url) {
+  if (!url) return;
+  stopSpeaking();
+  const speed = parseFloat(document.getElementById('speedSelect').value);
+  const audio = new Audio(url);
+  audio.playbackRate = speed;
+  audio.preservesPitch = true;
+  activeAudio = audio;
+  audio.play().catch(() => showToast('Không phát được file âm thanh.'));
+}
+
+let currentLookupId = 0;
+let searchHistory = JSON.parse(localStorage.getItem('em_history') || '[]');
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function addToHistory(word) {
+  const clean = word.toLowerCase().trim();
+  if (!clean) return;
+  searchHistory = [clean, ...searchHistory.filter(w => w !== clean)].slice(0, 10);
+  localStorage.setItem('em_history', JSON.stringify(searchHistory));
+  renderHistory();
+}
+
+function renderHistory() {
+  const card = document.getElementById('historyCard');
+  const box = document.getElementById('historyChips');
+  if (!searchHistory.length) { card.style.display = 'none'; return; }
+  card.style.display = 'flex';
+  box.innerHTML = searchHistory.map(w => `<button class="text-link" data-lookup="${escapeHtml(w)}">${escapeHtml(w)}</button>`).join('');
+}
+
+function clearHistory() {
+  searchHistory = [];
+  localStorage.removeItem('em_history');
+  renderHistory();
+}
+
+async function handleLookup(rawInput, fromUser = true) {
+  const inputVal = typeof rawInput === 'string' ? rawInput : document.getElementById('smartSearchInput').value;
+  const word = inputVal.trim().toLowerCase().replace(/\s+/g, ' ');
+  if (!word) return;
+
+  switchTab('lookup');
+  document.getElementById('smartSearchInput').value = word;
+  document.getElementById('autocompleteList').style.display = 'none';
+  addToHistory(word);
+
+  const reqId = ++currentLookupId;
+  const isPhrase = /\s/.test(word);
+  currentWordAudioMap = {};
+
+  const localEntry = LOCAL_DICT[word];
+  const homograph = HOMOGRAPHS[word];
+
+  let syllables = [];
+  let stressIndex = 0;
+  let heuristicIndex = 0;
+  let ruleText = '';
+  let sourceLabel = 'Phân tích theo quy tắc';
+
+  if (localEntry) {
+    syllables = localEntry.s;
+    stressIndex = localEntry.stress;
+    ruleText = localEntry.rule;
+    sourceLabel = 'Từ điển chuẩn';
+  } else if (homograph) {
+    syllables = homograph.s;
+    stressIndex = homograph.noun.stress;
+    ruleText = 'Từ đồng dạng 2 âm tiết: Danh từ nhấn âm 1, Động từ nhấn âm 2.';
+    sourceLabel = 'Từ điển chuẩn';
+  } else if (!isPhrase) {
+    syllables = smartSyllabify(word);
+    const heuristic = predictStressHeuristic(word, syllables);
+    heuristicIndex = heuristic.index;
+    stressIndex = heuristic.index;
+    ruleText = heuristic.rule;
+  } else {
+    sourceLabel = 'Tra cứu cụm từ';
+  }
+
+  const inWordList = remoteWordStatus === 'ready' ? remoteWordSet.has(word) : null;
+
+  const state = {
+    word,
+    isPhrase,
+    inWordList,
+    syllables,
+    stressIndex,
+    ruleText,
+    sourceLabel,
+    ipa: localEntry ? localEntry.ipa : (homograph ? homograph.noun.ipa : ''),
+    localVi: localEntry ? localEntry.vi : (homograph ? `Danh từ: ${homograph.noun.vi} | Động từ: ${homograph.verb.vi}` : ''),
+    localPos: localEntry ? localEntry.pos : (homograph ? 'Danh từ / Động từ' : (isPhrase ? 'Cụm từ / Thành ngữ' : '')),
+    localNote: localEntry ? localEntry.note : '',
+    homograph,
+    apiData: null,
+    realAudios: [],
+    translatedDefs: {},
+    loadingApi: true
+  };
+
+  activeLookupState = state;
+  renderLookupCard(state);
+
+  const shouldAutoSpeak = fromUser && autoSpeakToggle.checked;
+  if (shouldAutoSpeak && isPhrase) {
+    speakText(word);
+  }
+
+  const dictPromise = fetchDictEntry(word);
+  const wordViPromise = (!state.localVi) ? translateEnToVi(word, true) : Promise.resolve('');
+
+  const [entry, wordViRes] = await Promise.all([dictPromise, wordViPromise]);
+  if (reqId !== currentLookupId) return;
+
+  if (wordViRes && !state.localVi) state.localVi = wordViRes;
+
+  if (entry) {
+    const apiIpa = extractBestIpa(entry);
+    const realAudios = [];
+
+    if (Array.isArray(entry.phonetics)) {
+      for (const p of entry.phonetics) {
+        if (p.audio) {
+          if (p.audio.includes('-us')) currentWordAudioMap.us = p.audio;
+          else if (p.audio.includes('-uk')) currentWordAudioMap.uk = p.audio;
+          else if (p.audio.includes('-au')) currentWordAudioMap.au = p.audio;
+          if (!currentWordAudioMap.any) currentWordAudioMap.any = p.audio;
+
+          const region = p.audio.includes('-uk') ? 'Audio UK' : (p.audio.includes('-us') ? 'Audio US' : 'Audio từ điển');
+          realAudios.push({ label: region, url: p.audio, ipa: p.text });
+        }
+      }
+    }
+
+    if (!isPhrase && !localEntry && !homograph && apiIpa) {
+      const aligned = alignStressWithIPA(apiIpa, syllables);
+      if (aligned !== null) {
+        state.stressIndex = aligned;
+        state.sourceLabel = "Đối chiếu IPA từ điển";
+        if (aligned !== heuristicIndex) {
+          state.ruleText = `Đối chiếu trực tiếp theo phiên âm chuẩn IPA (${apiIpa}): trọng âm chính rơi vào âm tiết thứ ${aligned + 1}.`;
+        }
+      }
+    }
+
+    if (apiIpa && !localEntry) state.ipa = apiIpa;
+    state.apiData = entry;
+    state.realAudios = realAudios;
+
+    if ((!state.localPos || isPhrase) && Array.isArray(entry.meanings) && entry.meanings.length) {
+      state.localPos = entry.meanings.slice(0, 3).map(m => translatePosToVi(m.partOfSpeech).split(' — ')[0]).join(' / ');
+    }
+  }
+
+  state.loadingApi = false;
+  renderLookupCard(state);
+
+  if (shouldAutoSpeak && !isPhrase) {
+    speakWordNatural(word);
+  }
+
+  if (state.apiData && Array.isArray(state.apiData.meanings)) {
+    const tasks = [];
+    state.apiData.meanings.slice(0, 3).forEach((m, mIdx) => {
+      m.definitions.slice(0, 2).forEach((d, dIdx) => {
+        const key = `${mIdx}_${dIdx}`;
+        tasks.push(
+          translateEnToVi(d.definition, false).then(vi => {
+            if (vi) {
+              if (!state.translatedDefs[key]) state.translatedDefs[key] = {};
+              state.translatedDefs[key].defVi = vi;
+            }
+          })
+        );
+        if (d.example) {
+          tasks.push(
+            translateEnToVi(d.example, false).then(vi => {
+              if (vi) {
+                if (!state.translatedDefs[key]) state.translatedDefs[key] = {};
+                state.translatedDefs[key].exVi = vi;
+              }
+            })
+          );
+        }
+      });
+    });
+
+    await Promise.allSettled(tasks);
+    if (reqId !== currentLookupId) return;
+    renderLookupCard(state);
+  }
+}
+
+function renderLookupCard(data) {
+  const container = document.getElementById('lookupResultCard');
+
+  let wordListBadgeHtml = '';
+  if (remoteWordStatus === 'loading') {
+    wordListBadgeHtml = `<span class="wordlist-badge loading-list">Đang tải danh sách english.txt...</span>`;
+  } else if (data.inWordList === true) {
+    wordListBadgeHtml = `<span class="wordlist-badge in-list">✓ Có trong danh sách english.txt</span>`;
+  } else if (data.inWordList === false) {
+    wordListBadgeHtml = `<span class="wordlist-badge not-in-list">✕ Không có trong english.txt</span>`;
+  } else {
+    wordListBadgeHtml = `<span class="wordlist-badge loading-list">Chế độ ngoại tuyến</span>`;
+  }
+
+  let syllablePanelHtml = '';
+  if (!data.isPhrase && data.syllables.length) {
+    const stressedWordDisplay = data.syllables.map((s, idx) => idx === data.stressIndex ? `ˈ${s.toUpperCase()}` : s).join(' · ');
+    const sylHtml = data.syllables.map((syl, idx) => {
+      const isStressed = idx === data.stressIndex;
+      const sep = idx < data.syllables.length - 1 ? `<span class="syl-sep">·</span>` : '';
+      return `
+        <div class="syl-wrap">
+          <div class="syl-box ${isStressed ? 'stressed' : ''}" data-speak-word="${escapeHtml(data.word)}">${isStressed ? 'ˈ' : ''}${escapeHtml(syl)}</div>
+          <span class="syl-cap ${isStressed ? 'stressed' : ''}">${isStressed ? `Âm ${idx + 1} (Nhấn)` : `Âm ${idx + 1}`}</span>
+        </div>${sep}
+      `;
+    }).join('');
+
+    let homographHtml = '';
+    if (data.homograph) {
+      const h = data.homograph;
+      homographHtml = `
+        <div class="homograph-box">
+          <strong>Phân biệt trọng âm theo từ loại:</strong>
+          <div class="homograph-grid">
+            <div class="homograph-item">
+              <div>
+                <span class="pos-label" style="border:none; margin-bottom:2px;">Danh từ (Noun)</span>
+                <div><strong>ˈ${escapeHtml(h.s[0].toUpperCase())} · ${escapeHtml(h.s[1])}</strong> &nbsp;<span class="ipa-text" style="font-size:0.88rem;">${escapeHtml(h.noun.ipa)}</span></div>
+                <div style="font-size:0.84rem; color:var(--text-muted);">${escapeHtml(h.noun.vi)}</div>
+              </div>
+              <button class="btn-xs" data-speak="${escapeHtml('the ' + data.word)}">Nghe (N)</button>
+            </div>
+            <div class="homograph-item">
+              <div>
+                <span class="pos-label" style="border:none; margin-bottom:2px; color:var(--stress);">Động từ (Verb)</span>
+                <div><strong>${escapeHtml(h.s[0])} · ˈ${escapeHtml(h.s[1].toUpperCase())}</strong> &nbsp;<span class="ipa-text" style="font-size:0.88rem;">${escapeHtml(h.verb.ipa)}</span></div>
+                <div style="font-size:0.84rem; color:var(--text-muted);">${escapeHtml(h.verb.vi)}</div>
+              </div>
+              <button class="btn-xs" data-speak="${escapeHtml('to ' + data.word)}">Nghe (V)</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    syllablePanelHtml = `
+      <div class="syllable-panel">
+        <div class="syllable-meta">
+          <span>Tách âm tiết &amp; Trọng âm (${data.syllables.length} âm tiết · Nhấn âm ${data.stressIndex + 1})</span>
+          <span style="color:var(--stress); font-weight:700;">${escapeHtml(stressedWordDisplay)}</span>
+        </div>
+        <div class="syllable-row">${sylHtml}</div>
+        <div class="rule-line">
+          <strong>Quy tắc trọng âm:</strong> ${escapeHtml(data.ruleText)}
+        </div>
+        ${homographHtml}
+      </div>
+    `;
+  } else if (data.isPhrase) {
+    const tokens = data.word.split(' ').filter(Boolean);
+    const tokenHtml = tokens.map(t => `<button class="btn-action" data-lookup="${escapeHtml(t)}">${escapeHtml(t)}</button>`).join(' ');
+    syllablePanelHtml = `
+      <div class="syllable-panel">
+        <div class="syllable-meta">
+          <span>Phân tích cụm từ (${tokens.length} thành phần)</span>
+          <span>Bấm vào từng từ để xem trọng âm</span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">${tokenHtml}</div>
+      </div>
+    `;
+  }
+
+  let realAudioHtml = '';
+  if (data.realAudios && data.realAudios.length) {
+    const seen = new Set();
+    realAudioHtml = data.realAudios.filter(a => {
+      if (seen.has(a.url)) return false;
+      seen.add(a.url);
+      return true;
+    }).slice(0, 2).map(a => `<button class="btn-action" data-audio-url="${escapeHtml(a.url)}">${a.label}</button>`).join('');
+  }
+
+  let viSummaryHtml = '';
+  if (data.localVi || data.loadingApi) {
+    viSummaryHtml = `
+      <div class="vi-highlight-box">
+        <div class="vi-highlight-title">Nghĩa &amp; Giải thích tiếng Việt ${data.localPos ? `· ${escapeHtml(data.localPos)}` : ''}</div>
+        <div class="vi-main-meaning">${data.localVi ? escapeHtml(data.localVi) : 'Đang tra nghĩa tiếng Việt...'}</div>
+        ${data.localNote ? `<div class="vi-sub-note"><strong>Lưu ý:</strong> ${escapeHtml(data.localNote)}</div>` : ''}
+      </div>
+    `;
+  }
+
+  let meaningsHtml = '';
+  if (data.loadingApi) {
+    meaningsHtml += `<p style="margin-top:12px; color:var(--text-muted); font-size:0.86rem;">Đang tải giải nghĩa chi tiết và ví dụ...</p>`;
+  } else if (data.apiData && data.apiData.meanings) {
+    meaningsHtml += data.apiData.meanings.slice(0, 3).map((m, mIdx) => {
+      const defs = m.definitions.slice(0, 3).map((d, dIdx) => {
+        const t = data.translatedDefs[`${mIdx}_${dIdx}`] || {};
+        return `
+          <li>
+            <div>${escapeHtml(d.definition)}</div>
+            ${t.defVi ? `<div class="def-vi">Giải thích: ${escapeHtml(t.defVi)}</div>` : ''}
+            ${d.example ? `
+              <div class="def-example">
+                <div class="def-example-row">
+                  <em>"${escapeHtml(d.example)}"</em>
+                  <button class="btn-xs" data-speak="${escapeHtml(d.example)}">Nghe</button>
+                </div>
+                ${t.exVi ? `<div class="def-example-vi">Dịch: ${escapeHtml(t.exVi)}</div>` : ''}
+              </div>
+            ` : ''}
+          </li>
+        `;
+      }).join('');
+
+      const syns = Array.isArray(m.synonyms) && m.synonyms.length
+        ? `<div style="margin-top:8px; font-size:0.84rem; color:var(--text-muted);"><strong>Từ đồng nghĩa:</strong> ${m.synonyms.slice(0, 5).map(s => `<button class="text-link" data-lookup="${escapeHtml(s)}">${escapeHtml(s)}</button>`).join(', ')}</div>`
+        : '';
+
+      return `
+        <div class="meaning-block">
+          <span class="pos-label">${escapeHtml(translatePosToVi(m.partOfSpeech))}</span>
+          <ol class="def-list">${defs}</ol>
+          ${syns}
+        </div>
+      `;
+    }).join('');
+  } else if (!data.localVi && !data.homograph) {
+    meaningsHtml += `<p style="margin-top:12px; color:var(--text-muted); font-size:0.86rem;">API từ điển chưa có mục từ này; vẫn hỗ trợ kiểm tra danh sách và đọc bằng JS.</p>`;
+  }
+
+  container.innerHTML = `
+    <div class="word-header">
+      <div>
+        <h1 class="word-title">${escapeHtml(data.word)}</h1>
+        <div class="meta-line">
+          ${wordListBadgeHtml}
+          ${data.ipa ? `<span class="ipa-text">${escapeHtml(data.ipa)}</span>` : ''}
+          <span class="source-text">${escapeHtml(data.sourceLabel)}</span>
+        </div>
+      </div>
+      <div class="audio-actions">
+        <button class="btn-action primary" data-speak-word="${escapeHtml(data.word)}">Nghe phát âm (JS)</button>
+        <button class="btn-action" data-speak-word="${escapeHtml(data.word)}" data-rate="0.58">Nghe chậm</button>
+        ${realAudioHtml}
+      </div>
+    </div>
+
+    ${viSummaryHtml}
+    ${syllablePanelHtml}
+    ${meaningsHtml}
+  `;
+}
+
+/* ====== Tra nhiều từ cùng lúc (1 khung dòng) ====== */
+let batchRunId = 0;
+
+function parseBatchInput(raw) {
+  const text = (raw || '').trim();
+  if (!text) return [];
+  const hasSeparators = /[\n,;]+/.test(text);
+  const rawTokens = hasSeparators ? text.split(/[\n,;]+/) : text.split(/\s+/);
+  const seen = new Set();
+  const out = [];
+  for (const t of rawTokens) {
+    const clean = t.trim().toLowerCase().replace(/\s+/g, ' ');
+    if (clean && !seen.has(clean)) {
+      seen.add(clean);
+      out.push(clean);
+      if (out.length >= 60) break;
+    }
+  }
+  return out;
+}
+
+function loadBatchPreset(type) {
+  const box = document.getElementById('batchInput');
+  if (type === 'common') {
+    box.value = 'support, understand, information, university, comfortable, schedule, hotel, police, photograph, photography, photographic, entrepreneur';
+  } else if (type === 'local') {
+    box.value = Object.keys(LOCAL_DICT).join(', ');
+  } else if (type === 'homographs') {
+    box.value = Object.keys(HOMOGRAPHS).join(', ');
+  }
+  runBatchLookup();
+}
+
+function buildBatchRowHtml(item, idx) {
+  let badgeHtml = `<span class="mini-dot wait" title="Đang kiểm tra english.txt">…</span>`;
+  if (item.inWordList === true) badgeHtml = `<span class="mini-dot ok" title="Có trong english.txt">✓</span>`;
+  else if (item.inWordList === false) badgeHtml = `<span class="mini-dot no" title="Không có trong english.txt">✕</span>`;
+
+  let sylCellHtml = '';
+  if (!item.isPhrase && item.syllables.length) {
+    const partsHtml = item.syllables.map((s, sIdx) => {
+      if (sIdx === item.stressIndex) return `<span class="batch-syl-stress">ˈ${escapeHtml(s.toUpperCase())}</span>`;
+      return `<span>${escapeHtml(s)}</span>`;
+    }).join(' · ');
+    sylCellHtml = `${partsHtml}<span class="batch-stress-pos">(Âm ${item.stressIndex + 1}/${item.syllables.length})</span>`;
+  } else {
+    sylCellHtml = `<span style="color:var(--text-muted); font-size:0.82rem;">Cụm từ</span>`;
+  }
+
+  const posText = item.pos ? `<div style="font-size:0.75rem; color:var(--text-muted);">${escapeHtml(item.pos)}</div>` : '';
+  let viHtml = '';
+  if (item.vi) {
+    viHtml = `<div>${escapeHtml(item.vi)}</div>`;
+  } else if (item.loading) {
+    viHtml = `<div style="color:var(--text-muted);">Đang tải...</div>`;
+  } else if (item.enDef) {
+    viHtml = `<div style="color:var(--text-muted); font-size:0.82rem;">${escapeHtml(item.enDef)}</div>`;
+  } else {
+    viHtml = `<div style="color:var(--text-muted);">—</div>`;
+  }
+
+  return `
+    <td>${idx + 1}</td>
+    <td class="batch-word-cell">${escapeHtml(item.word)}${badgeHtml}</td>
+    <td class="batch-syl-cell">${sylCellHtml}</td>
+    <td class="batch-ipa-cell">${item.ipa ? escapeHtml(item.ipa) : (item.loading ? '…' : '—')}</td>
+    <td>${posText}${viHtml}</td>
+    <td class="batch-rule-cell">${escapeHtml(item.ruleText || '—')}</td>
+    <td style="white-space:nowrap;">
+      <button class="btn-xs" data-speak="${escapeHtml(item.word)}">Nghe</button>
+      <button class="btn-xs" data-lookup="${escapeHtml(item.word)}">Chi tiết</button>
+    </td>
+  `;
+}
+
+function renderBatchTable() {
+  const area = document.getElementById('batchResultArea');
+  if (!batchItems.length) {
+    area.innerHTML = '';
+    return;
+  }
+  const rowsHtml = batchItems.map((item, idx) => `<tr id="batch-row-${idx}">${buildBatchRowHtml(item, idx)}</tr>`).join('');
+  area.innerHTML = `
+    <div class="batch-table-wrap">
+      <table class="batch-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Từ / Cụm từ</th>
+            <th>Tách âm tiết &amp; Trọng âm</th>
+            <th>Phiên âm (IPA)</th>
+            <th>Từ loại &amp; Nghĩa (VN)</th>
+            <th>Quy tắc trọng âm</th>
+            <th>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+    </div>
+  `;
+}
+
+function updateBatchRow(idx) {
+  const row = document.getElementById(`batch-row-${idx}`);
+  if (row && batchItems[idx]) {
+    row.innerHTML = buildBatchRowHtml(batchItems[idx], idx);
+  }
+}
+
+async function runBatchLookup() {
+  const words = parseBatchInput(document.getElementById('batchInput').value);
+  const statusEl = document.getElementById('batchStatusText');
+  if (!words.length) {
+    showToast('Vui lòng nhập ít nhất 1 từ.');
+    return;
+  }
+
+  const runId = ++batchRunId;
+  batchItems = words.map(word => {
+    const isPhrase = /\s/.test(word);
+    const localEntry = LOCAL_DICT[word];
+    const homograph = HOMOGRAPHS[word];
+
+    let syllables = [];
+    let stressIndex = 0;
+    let heuristicIndex = 0;
+    let ruleText = '';
+
+    if (localEntry) {
+      syllables = localEntry.s;
+      stressIndex = localEntry.stress;
+      ruleText = localEntry.rule;
+    } else if (homograph) {
+      syllables = homograph.s;
+      stressIndex = homograph.noun.stress;
+      ruleText = `Từ đồng dạng: N nhấn âm 1 (${homograph.noun.ipa}), V nhấn âm 2 (${homograph.verb.ipa}).`;
+    } else if (!isPhrase) {
+      syllables = smartSyllabify(word);
+      const h = predictStressHeuristic(word, syllables);
+      heuristicIndex = h.index;
+      stressIndex = h.index;
+      ruleText = h.rule;
+    } else {
+      ruleText = 'Cụm từ nhiều thành phần.';
+    }
+
+    const needRemote = !localEntry && !homograph;
+    return {
+      word,
+      isPhrase,
+      inWordList: remoteWordStatus === 'ready' ? remoteWordSet.has(word) : null,
+      syllables,
+      stressIndex,
+      heuristicIndex,
+      ruleText,
+      ipa: localEntry ? localEntry.ipa : (homograph ? `${homograph.noun.ipa} / ${homograph.verb.ipa}` : ''),
+      pos: localEntry ? localEntry.pos : (homograph ? 'Danh từ / Động từ' : (isPhrase ? 'Cụm từ' : '')),
+      vi: localEntry ? localEntry.vi : (homograph ? `N: ${homograph.noun.vi} | V: ${homograph.verb.vi}` : ''),
+      enDef: '',
+      loading: needRemote
+    };
+  });
+
+  renderBatchTable();
+
+  const pendingIndices = batchItems
+    .map((item, idx) => (item.loading ? idx : -1))
+    .filter(idx => idx !== -1);
+
+  if (!pendingIndices.length) {
+    statusEl.textContent = `Đã hiển thị ${batchItems.length} từ.`;
+    return;
+  }
+
+  let completed = 0;
+  statusEl.textContent = `Đang tra API 0 / ${pendingIndices.length} từ...`;
+
+  let cursor = 0;
+  async function worker() {
+    while (cursor < pendingIndices.length) {
+      const idx = pendingIndices[cursor++];
+      const item = batchItems[idx];
+      if (!item || runId !== batchRunId) return;
+
+      const [entry, viRes] = await Promise.all([
+        fetchDictEntry(item.word),
+        translateEnToVi(item.word, true)
+      ]);
+
+      if (runId !== batchRunId) return;
+
+      if (viRes && !item.vi) item.vi = viRes;
+      if (entry) {
+        const apiIpa = extractBestIpa(entry);
+        if (apiIpa) item.ipa = apiIpa;
+
+        if (!item.isPhrase && apiIpa) {
+          const aligned = alignStressWithIPA(apiIpa, item.syllables);
+          if (aligned !== null) {
+            item.stressIndex = aligned;
+            if (aligned !== item.heuristicIndex) {
+              item.ruleText = `Đối chiếu IPA (${apiIpa}): nhấn âm ${aligned + 1}.`;
+            }
+          }
+        }
+
+        if ((!item.pos || item.isPhrase) && Array.isArray(entry.meanings) && entry.meanings.length) {
+          item.pos = entry.meanings.slice(0, 2).map(m => translatePosToVi(m.partOfSpeech).split(' — ')[0]).join(' / ');
+        }
+        if (!item.vi && entry.meanings && entry.meanings[0] && entry.meanings[0].definitions && entry.meanings[0].definitions[0]) {
+          item.enDef = entry.meanings[0].definitions[0].definition;
+        }
+      }
+
+      item.loading = false;
+      completed++;
+      updateBatchRow(idx);
+      statusEl.textContent = completed < pendingIndices.length
+        ? `Đang tra API ${completed} / ${pendingIndices.length} từ...`
+        : `Hoàn tất ${batchItems.length} từ.`;
+
+      await new Promise(r => setTimeout(r, 120));
+    }
+  }
+
+  const workers = Array.from({ length: Math.min(2, pendingIndices.length) }, () => worker());
+  await Promise.all(workers);
+}
+
+function speakOnePromise(text, speed) {
+  return new Promise(resolve => {
+    if (!('speechSynthesis' in window) || !batchSpeakActive) { resolve(); return; }
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = document.getElementById('accentSelect').value;
+    const voice = getSelectedVoice();
+    if (voice) utter.voice = voice;
+    utter.rate = speed;
+    utter.onend = () => resolve();
+    utter.onerror = () => resolve();
+    window.speechSynthesis.speak(utter);
+  });
+}
+
+async function speakBatchAll() {
+  if (!batchItems.length) {
+    await runBatchLookup();
+    if (!batchItems.length) return;
+  }
+  stopSpeaking();
+  batchSpeakActive = true;
+  const speed = parseFloat(document.getElementById('speedSelect').value);
+
+  for (let i = 0; i < batchItems.length; i++) {
+    if (!batchSpeakActive) break;
+    document.querySelectorAll('table.batch-table tr.is-speaking').forEach(r => r.classList.remove('is-speaking'));
+    const row = document.getElementById(`batch-row-${i}`);
+    if (row) row.classList.add('is-speaking');
+
+    const useApi = (apiConfig.provider === 'elevenlabs' && apiConfig.elApiKey && apiConfig.elVoiceId) ||
+                   (apiConfig.provider === 'openai' && apiConfig.oaApiKey);
+    if (useApi) {
+      try {
+        await speakViaApi(batchItems[i].word, speed);
+      } catch (e) {
+        if (!batchSpeakActive) break;
+        await speakOnePromise(batchItems[i].word, speed);
+      }
+    } else {
+      await speakOnePromise(batchItems[i].word, speed);
+    }
+
+    if (!batchSpeakActive) break;
+    await new Promise(r => { speechQueueTimer = setTimeout(r, 420); });
+  }
+  document.querySelectorAll('table.batch-table tr.is-speaking').forEach(r => r.classList.remove('is-speaking'));
+  batchSpeakActive = false;
+}
+
+document.getElementById('batchInput').addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+    e.preventDefault();
+    runBatchLookup();
+  }
+});
+
+const searchInput = document.getElementById('smartSearchInput');
+const autoList = document.getElementById('autocompleteList');
+const allKnownWords = Array.from(new Set([...Object.keys(LOCAL_DICT), ...Object.keys(HOMOGRAPHS)])).sort();
+
+searchInput.addEventListener('input', () => {
+  const val = searchInput.value.trim().toLowerCase();
+  if (!val) { autoList.style.display = 'none'; return; }
+
+  const localMatches = allKnownWords.filter(w => w.startsWith(val) || w.includes(val)).slice(0, 6);
+  const extraMatches = [];
+  if (val.length >= 2 && remoteWordList.length) {
+    const seen = new Set(localMatches);
+    for (let i = 0; i < remoteWordList.length; i++) {
+      const w = remoteWordList[i];
+      if (w.startsWith(val) && !seen.has(w)) {
+        seen.add(w);
+        extraMatches.push(w);
+        if (localMatches.length + extraMatches.length >= 10) break;
+      }
+    }
+  }
+
+  const combined = [...localMatches, ...extraMatches];
+  if (!combined.length) { autoList.style.display = 'none'; return; }
+
+  autoList.innerHTML = combined.map(w => {
+    const info = LOCAL_DICT[w] ? LOCAL_DICT[w].vi : (HOMOGRAPHS[w] ? `${HOMOGRAPHS[w].noun.vi} / ${HOMOGRAPHS[w].verb.vi}` : 'Có trong english.txt');
+    return `
+      <div class="autocomplete-item" data-lookup="${escapeHtml(w)}">
+        <strong>${escapeHtml(w)}</strong>
+        <span style="color:var(--text-muted); font-size:0.82rem;">${escapeHtml(info)}</span>
+      </div>
+    `;
+  }).join('');
+  autoList.style.display = 'block';
+});
+
+searchInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') handleLookup(undefined, true); });
+document.getElementById('searchBtn').addEventListener('click', () => handleLookup(undefined, true));
+document.getElementById('speakCustomBtn').addEventListener('click', () => speakText(document.getElementById('customText').value));
+
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.search-wrapper')) autoList.style.display = 'none';
+  const speakBtn = e.target.closest('[data-speak]');
+  if (speakBtn) {
+    const rate = speakBtn.dataset.rate ? parseFloat(speakBtn.dataset.rate) : null;
+    speakText(speakBtn.getAttribute('data-speak'), rate);
+    return;
+  }
+  const wordBtn = e.target.closest('[data-speak-word]');
+  if (wordBtn) {
+    const rate = wordBtn.dataset.rate ? parseFloat(wordBtn.dataset.rate) : null;
+    speakWordNatural(wordBtn.getAttribute('data-speak-word'), rate);
+    return;
+  }
+  const urlBtn = e.target.closest('[data-audio-url]');
+  if (urlBtn) {
+    playAudioUrl(urlBtn.getAttribute('data-audio-url'));
+    return;
+  }
+  const lookupEl = e.target.closest('[data-lookup]');
+  if (lookupEl) {
+    handleLookup(lookupEl.getAttribute('data-lookup'), true);
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+    e.preventDefault();
+    searchInput.focus();
+    searchInput.select();
+  }
+});
+
+const GRAMMAR_DATA = [
+  {
+    id: "present-simple",
+    group: "12 Thì Tiếng Anh",
+    title: "1. Hiện tại đơn (Present Simple)",
+    subtitle: "Diễn tả thói quen, sự thật hiển nhiên, lịch trình cố định.",
+    formulas: [
+      { type: "Khẳng định (+)", code: "S + V(s/es) | S + am/is/are", note: "He/She/It thêm s/es" },
+      { type: "Phủ định (-)", code: "S + do/does + not + V(bare) | am/is/are + not", note: "don't / doesn't" },
+      { type: "Nghi vấn (?)", code: "Do/Does + S + V(bare)? | Am/Is/Are + S?", note: "" }
+    ],
+    usage: [
+      "Hành động lặp đi lặp lại, thói quen hàng ngày.",
+      "Chân lý, sự thật hiển nhiên (Mặt trời mọc hướng Đông...).",
+      "Lịch trình tàu xe, máy bay, thời khóa biểu cố định trong tương lai."
+    ],
+    signals: "always, usually, often, sometimes, rarely, never, every day/week, once/twice a week.",
+    examples: [
+      { en: "She goes to work by bus every morning.", vi: "Cô ấy đi làm bằng xe buýt mỗi sáng." },
+      { en: "Water boils at 100 degrees Celsius.", vi: "Nước sôi ở 100 độ C." },
+      { en: "The train leaves at 7:30 a.m. tomorrow.", vi: "Chuyến tàu rời bến lúc 7:30 sáng mai." }
+    ]
+  },
+  {
+    id: "present-continuous",
+    group: "12 Thì Tiếng Anh",
+    title: "2. Hiện tại tiếp diễn (Present Continuous)",
+    subtitle: "Hành động đang diễn ra ngay tại thời điểm nói hoặc kế hoạch chắc chắn.",
+    formulas: [
+      { type: "Khẳng định (+)", code: "S + am/is/are + V-ing", note: "" },
+      { type: "Phủ định (-)", code: "S + am/is/are + not + V-ing", note: "" },
+      { type: "Nghi vấn (?)", code: "Am/Is/Are + S + V-ing?", note: "" }
+    ],
+    usage: [
+      "Hành động đang xảy ra ngay lúc nói.",
+      "Sự việc tạm thời xảy ra quanh thời điểm hiện tại.",
+      "Kế hoạch tương lai đã lên lịch chắc chắn.",
+      "Diễn tả sự phàn nàn với 'always' (cô ta lúc nào cũng...)."
+    ],
+    signals: "now, right now, at the moment, at present, Look!, Listen!, Keep silent!",
+    examples: [
+      { en: "Listen! Someone is knocking at the door.", vi: "Nghe kìa! Ai đó đang gõ cửa." },
+      { en: "We are flying to Tokyo next Friday.", vi: "Chúng tôi sẽ bay đến Tokyo vào thứ Sáu tới." }
+    ]
+  },
+  {
+    id: "present-perfect",
+    group: "12 Thì Tiếng Anh",
+    title: "3. Hiện tại hoàn thành (Present Perfect)",
+    subtitle: "Hành động bắt đầu trong quá khứ kéo dài đến hiện tại hoặc vừa mới xảy ra.",
+    formulas: [
+      { type: "Khẳng định (+)", code: "S + have/has + V3/ed", note: "I/You/We/They + have; He/She/It + has" },
+      { type: "Phủ định (-)", code: "S + have/has + not + V3/ed", note: "haven't / hasn't" },
+      { type: "Nghi vấn (?)", code: "Have/Has + S + V3/ed?", note: "" }
+    ],
+    usage: [
+      "Hành động bắt đầu ở quá khứ và còn tiếp diễn tới hiện tại.",
+      "Kinh nghiệm, trải nghiệm cho tới nay (không rõ thời điểm cụ thể).",
+      "Hành động vừa mới xảy ra, để lại kết quả ở hiện tại."
+    ],
+    signals: "since (+ mốc TG), for (+ khoảng TG), already, yet, just, ever, never, recently, so far, up to now.",
+    examples: [
+      { en: "I have lived in Vietnam for ten years.", vi: "Tôi đã sống ở Việt Nam được 10 năm rồi." },
+      { en: "Have you ever visited Paris?", vi: "Bạn đã bao giờ đến thăm Paris chưa?" }
+    ]
+  },
+  {
+    id: "present-perfect-continuous",
+    group: "12 Thì Tiếng Anh",
+    title: "4. Hiện tại hoàn thành tiếp diễn",
+    subtitle: "Nhấn mạnh tính liên tục của hành động kéo dài từ quá khứ đến hiện tại.",
+    formulas: [
+      { type: "Khẳng định (+)", code: "S + have/has + been + V-ing", note: "" },
+      { type: "Phủ định (-)", code: "S + have/has + not + been + V-ing", note: "" },
+      { type: "Nghi vấn (?)", code: "Have/Has + S + been + V-ing?", note: "" }
+    ],
+    usage: [
+      "Nhấn mạnh hành động diễn ra liên tục không ngừng nghỉ từ quá khứ tới hiện tại.",
+      "Hành động vừa dứt nhưng dấu hiệu/kết quả còn rất rõ rệt."
+    ],
+    signals: "all day, all morning, for hours, since, how long...",
+    examples: [
+      { en: "She has been studying English for three hours straight.", vi: "Cô ấy đã học tiếng Anh liên tục suốt 3 tiếng đồng hồ." },
+      { en: "It has been raining all morning.", vi: "Trời đã mưa suốt cả buổi sáng nay." }
+    ]
+  },
+  {
+    id: "past-simple",
+    group: "12 Thì Tiếng Anh",
+    title: "5. Quá khứ đơn (Past Simple)",
+    subtitle: "Hành động đã xảy ra và chấm dứt hoàn toàn trong quá khứ.",
+    formulas: [
+      { type: "Khẳng định (+)", code: "S + V2/ed | S + was/were", note: "" },
+      { type: "Phủ định (-)", code: "S + did not (didn't) + V(bare) | wasn't/weren't", note: "" },
+      { type: "Nghi vấn (?)", code: "Did + S + V(bare)? | Was/Were + S?", note: "" }
+    ],
+    usage: [
+      "Hành động xảy ra tại một thời điểm xác định trong quá khứ.",
+      "Chuỗi hành động xảy ra liên tiếp nhau trong quá khứ."
+    ],
+    signals: "yesterday, last night/week/year, ... ago, in 2020, when I was a child.",
+    examples: [
+      { en: "We went to the cinema yesterday evening.", vi: "Chúng tôi đã đi xem phim tối qua." },
+      { en: "He opened the door, turned on the light, and sat down.", vi: "Anh ấy mở cửa, bật đèn rồi ngồi xuống." }
+    ]
+  },
+  {
+    id: "past-continuous",
+    group: "12 Thì Tiếng Anh",
+    title: "6. Quá khứ tiếp diễn (Past Continuous)",
+    subtitle: "Hành động đang diễn ra tại một thời điểm cụ thể trong quá khứ.",
+    formulas: [
+      { type: "Khẳng định (+)", code: "S + was/were + V-ing", note: "I/He/She/It + was" },
+      { type: "Phủ định (-)", code: "S + was/were + not + V-ing", note: "" },
+      { type: "Nghi vấn (?)", code: "Was/Were + S + V-ing?", note: "" }
+    ],
+    usage: [
+      "Hành động đang xảy ra tại một giờ/thời điểm xác định trong quá khứ.",
+      "Hành động đang xảy ra (QKTD) thì có hành động khác xen vào (QKĐ).",
+      "Hai hành động xảy ra song song cùng lúc trong quá khứ (while)."
+    ],
+    signals: "at 8 p.m. yesterday, at this time last week, when, while.",
+    examples: [
+      { en: "I was cooking dinner when the phone rang.", vi: "Tôi đang nấu bữa tối thì chuông điện thoại reo." },
+      { en: "At 9 p.m. last night, they were watching a football match.", vi: "Lúc 9 giờ tối qua, họ đang xem một trận bóng đá." }
+    ]
+  },
+  {
+    id: "past-perfect",
+    group: "12 Thì Tiếng Anh",
+    title: "7. Quá khứ hoàn thành (Past Perfect)",
+    subtitle: "Hành động xảy ra TRƯỚC một hành động/một mốc khác trong quá khứ.",
+    formulas: [
+      { type: "Khẳng định (+)", code: "S + had + V3/ed", note: "Dùng 'had' cho mọi ngôi" },
+      { type: "Phủ định (-)", code: "S + had not (hadn't) + V3/ed", note: "" },
+      { type: "Nghi vấn (?)", code: "Had + S + V3/ed?", note: "" }
+    ],
+    usage: [
+      "Diễn tả hành động xảy ra trước một hành động khác trong quá khứ (Hành động trước dùng QKHT, hành động sau dùng QKĐ)."
+    ],
+    signals: "before, after, by the time, until, as soon as, by + mốc quá khứ.",
+    examples: [
+      { en: "By the time I arrived at the station, the train had already left.", vi: "Lúc tôi tới ga thì tàu đã rời đi mất rồi." },
+      { en: "After she had finished her homework, she went to bed.", vi: "Sau khi làm xong bài tập, cô ấy đi ngủ." }
+    ]
+  },
+  {
+    id: "past-perfect-continuous",
+    group: "12 Thì Tiếng Anh",
+    title: "8. Quá khứ hoàn thành tiếp diễn",
+    subtitle: "Nhấn mạnh quá trình kéo dài liên tục trước một mốc ở quá khứ.",
+    formulas: [
+      { type: "Khẳng định (+)", code: "S + had + been + V-ing", note: "" },
+      { type: "Phủ định (-)", code: "S + hadn't + been + V-ing", note: "" },
+      { type: "Nghi vấn (?)", code: "Had + S + been + V-ing?", note: "" }
+    ],
+    usage: [
+      "Nhấn mạnh khoảng thời gian của hành động diễn ra liên tục trước một thời điểm hoặc sự việc trong quá khứ."
+    ],
+    signals: "for, since, before, how long + mốc quá khứ.",
+    examples: [
+      { en: "They had been waiting for two hours before the bus finally came.", vi: "Họ đã đợi suốt 2 tiếng trước khi xe buýt cuối cùng cũng tới." }
+    ]
+  },
+  {
+    id: "future-simple",
+    group: "12 Thì Tiếng Anh",
+    title: "9. Tương lai đơn (Future Simple)",
+    subtitle: "Quyết định tức thì ngay lúc nói, dự đoán không có căn cứ rõ, lời hứa.",
+    formulas: [
+      { type: "Khẳng định (+)", code: "S + will + V(bare)", note: "So sánh với 'be going to' cho dự định có kế hoạch từ trước" },
+      { type: "Phủ định (-)", code: "S + will not (won't) + V(bare)", note: "" },
+      { type: "Nghi vấn (?)", code: "Will + S + V(bare)?", note: "" }
+    ],
+    usage: [
+      "Quyết định nảy ra ngay tại thời điểm nói.",
+      "Lời hứa, lời đề nghị, lời yêu cầu hoặc dự đoán (think, believe, hope, probably)."
+    ],
+    signals: "tomorrow, next week/month, in the future, soon, I think, perhaps.",
+    examples: [
+      { en: "It's cold in here. I will close the window.", vi: "Trong này lạnh quá. Tôi sẽ đóng cửa sổ lại." },
+      { en: "I promise I will call you as soon as I arrive.", vi: "Tôi hứa tôi sẽ gọi cho bạn ngay khi tới nơi." }
+    ]
+  },
+  {
+    id: "future-continuous",
+    group: "12 Thì Tiếng Anh",
+    title: "10. Tương lai tiếp diễn (Future Continuous)",
+    subtitle: "Hành động sẽ đang diễn ra tại một thời điểm xác định trong tương lai.",
+    formulas: [
+      { type: "Khẳng định (+)", code: "S + will + be + V-ing", note: "" },
+      { type: "Phủ định (-)", code: "S + won't + be + V-ing", note: "" },
+      { type: "Nghi vấn (?)", code: "Will + S + be + V-ing?", note: "" }
+    ],
+    usage: [
+      "Diễn tả hành động đang diễn ra tại một giờ cụ thể trong tương lai."
+    ],
+    signals: "at this time tomorrow, at 10 a.m. next Sunday...",
+    examples: [
+      { en: "At this time tomorrow, I will be lying on the beach.", vi: "Vào giờ này ngày mai, tôi sẽ đang nằm dài trên bãi biển." }
+    ]
+  },
+  {
+    id: "future-perfect",
+    group: "12 Thì Tiếng Anh",
+    title: "11. Tương lai hoàn thành (Future Perfect)",
+    subtitle: "Hành động sẽ hoàn tất TRƯỚC một thời điểm trong tương lai.",
+    formulas: [
+      { type: "Khẳng định (+)", code: "S + will + have + V3/ed", note: "" },
+      { type: "Phủ định (-)", code: "S + won't + have + V3/ed", note: "" },
+      { type: "Nghi vấn (?)", code: "Will + S + have + V3/ed?", note: "" }
+    ],
+    usage: [
+      "Diễn tả một hành động hoàn thành trước một mốc thời gian hoặc sự kiện khác trong tương lai."
+    ],
+    signals: "by + mốc tương lai, by the end of..., by the time...",
+    examples: [
+      { en: "By the end of this year, she will have graduated from university.", vi: "Trước cuối năm nay, cô ấy sẽ tốt nghiệp đại học xong." }
+    ]
+  },
+  {
+    id: "future-perfect-continuous",
+    group: "12 Thì Tiếng Anh",
+    title: "12. Tương lai hoàn thành tiếp diễn",
+    subtitle: "Nhấn mạnh thời lượng liên tục của hành động tính đến một mốc tương lai.",
+    formulas: [
+      { type: "Khẳng định (+)", code: "S + will + have + been + V-ing", note: "" },
+      { type: "Phủ định (-)", code: "S + won't + have + been + V-ing", note: "" },
+      { type: "Nghi vấn (?)", code: "Will + S + have + been + V-ing?", note: "" }
+    ],
+    usage: [
+      "Nhấn mạnh hành động xảy ra liên tục và kéo dài bao lâu tính tới một mốc ở tương lai."
+    ],
+    signals: "by... for + khoảng thời gian.",
+    examples: [
+      { en: "By next month, I will have been working here for five years.", vi: "Tính đến tháng tới, tôi sẽ đã làm việc ở đây tròn 5 năm." }
+    ]
+  },
+  {
+    id: "passive-voice",
+    group: "Chuyên đề Trọng tâm",
+    title: "Câu Bị động (Passive Voice)",
+    subtitle: "Chuyển từ câu nhấn mạnh người làm sang nhấn mạnh đối tượng chịu tác động.",
+    formulas: [
+      { type: "Công thức tổng quát", code: "S + be (chia theo thì) + V3/ed + (by O)", note: "Tân ngữ câu chủ động → Chủ ngữ câu bị động" },
+      { type: "Với Modal Verbs", code: "S + can/should/must/will + be + V3/ed", note: "" }
+    ],
+    table: {
+      headers: ["Thì", "Chủ động (Active)", "Bị động (Passive)"],
+      rows: [
+        ["Hiện tại đơn", "S + V(s/es) + O", "S + am/is/are + V3/ed"],
+        ["Hiện tại tiếp diễn", "S + am/is/are + V-ing + O", "S + am/is/are + being + V3/ed"],
+        ["Quá khứ đơn", "S + V2/ed + O", "S + was/were + V3/ed"],
+        ["Hiện tại hoàn thành", "S + have/has + V3/ed + O", "S + have/has + been + V3/ed"],
+        ["Tương lai đơn", "S + will + V + O", "S + will + be + V3/ed"]
+      ]
+    },
+    usage: [
+      "Bỏ 'by me/him/her/them/people/someone' khi không cần thiết hoặc không rõ tác nhân.",
+      "Trạng từ chỉ nơi chốn đặt TRƯỚC 'by O', trạng từ chỉ thời gian đặt SAU 'by O'."
+    ],
+    examples: [
+      { en: "English is spoken all over the world.", vi: "Tiếng Anh được nói trên toàn thế giới." },
+      { en: "This bridge was built in 1995.", vi: "Cây cầu này được xây dựng vào năm 1995." }
+    ]
+  },
+  {
+    id: "conditionals",
+    group: "Chuyên đề Trọng tâm",
+    title: "Câu Điều kiện (Conditionals)",
+    subtitle: "Giả định sự việc có thể hoặc không thể xảy ra ở hiện tại và quá khứ.",
+    table: {
+      headers: ["Loại", "Mệnh đề If", "Mệnh đề chính", "Cách dùng"],
+      rows: [
+        ["Loại 0", "Hiện tại đơn", "Hiện tại đơn", "Sự thật hiển nhiên, quy luật tự nhiên"],
+        ["Loại 1", "Hiện tại đơn", "will/can/may + V(bare)", "Có thể xảy ra ở hiện tại/tương lai"],
+        ["Loại 2", "Quá khứ đơn (to be: were)", "would/could + V(bare)", "Trái với sự thật ở hiện tại (không có thật)"],
+        ["Loại 3", "Quá khứ hoàn thành (had + V3)", "would/could + have + V3", "Trái với quá khứ (tiếc nuối chuyện đã qua)"],
+        ["Hỗn hợp (3-2)", "had + V3/ed", "would + V(bare) + now", "Giả thiết quá khứ, kết quả ảnh hưởng hiện tại"]
+      ]
+    },
+    usage: [
+      "Unless = If ... not (Trừ khi / Nếu không).",
+      "Trong câu điều kiện loại 2, dùng 'were' cho tất cả các ngôi (If I were you...)."
+    ],
+    examples: [
+      { en: "If it rains tomorrow, we will stay at home.", vi: "Nếu ngày mai trời mưa, chúng tôi sẽ ở nhà. (Loại 1)" },
+      { en: "If I were you, I would accept that job offer.", vi: "Nếu tôi là bạn, tôi sẽ nhận lời mời làm việc đó. (Loại 2)" },
+      { en: "If she had studied harder, she would have passed the exam.", vi: "Nếu cô ấy học chăm hơn, cô ấy đã đậu kỳ thi rồi. (Loại 3)" }
+    ]
+  },
+  {
+    id: "reported-speech",
+    group: "Chuyên đề Trọng tâm",
+    title: "Câu Tường thuật (Reported Speech)",
+    subtitle: "Thuật lại lời nói của người khác với quy tắc lùi thì, đổi ngôi và trạng từ.",
+    formulas: [
+      { type: "Câu kể", code: "S + said (that) / told O (that) + S + V (lùi thì)", note: "" },
+      { type: "Câu hỏi Yes/No", code: "S + asked (O) + if/whether + S + V (lùi thì)", note: "Không đảo ngữ trong câu tường thuật" },
+      { type: "Câu hỏi Wh-", code: "S + asked (O) + Wh-word + S + V (lùi thì)", note: "" }
+    ],
+    table: {
+      headers: ["Trực tiếp (Direct)", "Gián tiếp (Reported)"],
+      rows: [
+        ["Hiện tại đơn →", "Quá khứ đơn"],
+        ["Hiện tại tiếp diễn →", "Quá khứ tiếp diễn"],
+        ["Quá khứ đơn / HTHT →", "Quá khứ hoàn thành"],
+        ["will / can / may →", "would / could / might"],
+        ["today / now / tomorrow →", "that day / then / the next day"],
+        ["yesterday / ago / here →", "the day before / before / there"]
+      ]
+    },
+    usage: [
+      "Câu mệnh lệnh/nhờ vả: S + told/asked + O + (not) + to V.",
+      "Không lùi thì nếu động từ tường thuật ở hiện tại (says) hoặc lời nói là chân lý hiển nhiên."
+    ],
+    examples: [
+      { en: "He said that he was working on a new project then.", vi: "Anh ấy nói rằng lúc đó anh ấy đang làm một dự án mới." },
+      { en: "She asked me where I had bought that jacket.", vi: "Cô ấy hỏi tôi đã mua chiếc áo khoác đó ở đâu." }
+    ]
+  },
+  {
+    id: "relative-clauses",
+    group: "Chuyên đề Trọng tâm",
+    title: "Mệnh đề Quan hệ (Relative Clauses)",
+    subtitle: "Dùng đại từ quan hệ nối hai mệnh đề để bổ nghĩa cho danh từ đứng trước.",
+    table: {
+      headers: ["Đại từ / Trạng từ", "Thay thế cho", "Chức năng"],
+      rows: [
+        ["who", "Người", "Chủ ngữ hoặc Tân ngữ"],
+        ["whom", "Người", "Tân ngữ (trang trọng)"],
+        ["which", "Vật, sự việc", "Chủ ngữ hoặc Tân ngữ"],
+        ["that", "Người và Vật", "Chỉ dùng trong mệnh đề xác định (không sau dấu phẩy hoặc giới từ)"],
+        ["whose + N", "Sở hữu (của người/vật)", "Tính từ sở hữu (his/her/its/their)"],
+        ["where / when / why", "Nơi chốn / Thời gian / Lý do", "= giới từ + which"]
+      ]
+    },
+    usage: [
+      "Mệnh đề quan hệ không xác định (có dấu phẩy): Dùng khi danh từ đã xác định (tên riêng, this/that/my...) và KHÔNG dùng 'that'.",
+      "Rút gọn mệnh đề quan hệ: Chủ động → V-ing; Bị động → V3/ed; Sau số thứ tự (the first, the only...) → to V."
+    ],
+    examples: [
+      { en: "The woman who lives next door is a famous doctor.", vi: "Người phụ nữ sống ở nhà bên cạnh là một bác sĩ nổi tiếng." },
+      { en: "The book that I bought yesterday is very interesting.", vi: "Cuốn sách mà tôi mua hôm qua rất thú vị." }
+    ]
+  },
+  {
+    id: "comparisons",
+    group: "Chuyên đề Trọng tâm",
+    title: "Các Cấu trúc So sánh (Comparisons)",
+    subtitle: "So sánh bằng, so sánh hơn, so sánh nhất và so sánh kép.",
+    formulas: [
+      { type: "So sánh bằng", code: "S + V + as + adj/adv + as + ...", note: "Phủ định: not so/as ... as" },
+      { type: "So sánh hơn", code: "Ngắn: adj-er + than | Dài: more + adj + than", note: "Tính từ 2 âm tiết đuôi -y (happy → happier)" },
+      { type: "So sánh nhất", code: "Ngắn: the + adj-est | Dài: the most + adj", note: "" },
+      { type: "So sánh kép (Càng... càng)", code: "The + so sánh hơn + S + V, the + so sánh hơn + S + V", note: "" }
+    ],
+    usage: [
+      "Bất quy tắc: good/well → better → the best; bad/badly → worse → the worst; far → farther/further → the farthest/furthest; many/much → more → the most."
+    ],
+    examples: [
+      { en: "This laptop is much more expensive than the old one.", vi: "Chiếc laptop này đắt hơn nhiều so với cái cũ." },
+      { en: "The harder you practice, the more fluently you speak.", vi: "Bạn càng luyện tập chăm chỉ, bạn nói càng trôi chảy." }
+    ]
+  },
+  {
+    id: "modal-verbs",
+    group: "Chuyên đề Trọng tâm",
+    title: "Động từ Khiếm khuyết (Modal Verbs)",
+    subtitle: "Diễn tả khả năng, sự cho phép, nghĩa vụ, lời khuyên và suy đoán.",
+    table: {
+      headers: ["Modal Verb", "Ý nghĩa & Cách dùng", "Lưu ý"],
+      rows: [
+        ["can / could", "Khả năng, xin phép", "could lịch sự hơn hoặc dùng cho quá khứ"],
+        ["may / might", "Có lẽ (khả năng thấp ~30-50%)", "might chắc chắn thấp hơn may"],
+        ["must / have to", "Phải (bắt buộc)", "must: xuất phát từ chủ quan; have to: quy định khách quan; mustn't = cấm"],
+        ["should / ought to", "Nên (lời khuyên)", "= had better + V(bare)"],
+        ["Modal + have + V3", "Suy đoán về quá khứ", "must have V3 (chắc hẳn đã), should have V3 (lẽ ra nên làm nhưng đã không làm)"]
+      ]
+    },
+    usage: [
+      "Sau mọi Modal Verb luôn là động từ nguyên mẫu không 'to' (V-bare).",
+      "Phủ định của 'have to' là 'don't/doesn't have to' (= không cần thiết, khác với 'mustn't' = cấm)."
+    ],
+    examples: [
+      { en: "You mustn't smoke in the hospital.", vi: "Bạn bị cấm hút thuốc trong bệnh viện." },
+      { en: "You should have told me the truth earlier.", vi: "Lẽ ra bạn nên nói cho tôi sự thật sớm hơn." }
+    ]
+  },
+  {
+    id: "gerund-infinitive",
+    group: "Chuyên đề Trọng tâm",
+    title: "Danh động từ (V-ing) & To-V",
+    subtitle: "Phân biệt động từ theo sau bởi V-ing hay to-V và các cặp đổi nghĩa.",
+    formulas: [
+      { type: "Động từ + V-ing", code: "enjoy, avoid, finish, mind, suggest, keep, practice, deny, admit, consider + V-ing", note: "Cả sau giới từ (in, on, at, about, of...) + V-ing" },
+      { type: "Động từ + To-V", code: "want, decide, hope, plan, agree, refuse, promise, offer, expect, manage + to V", note: "" }
+    ],
+    table: {
+      headers: ["Động từ", "+ V-ing", "+ To V"],
+      rows: [
+        ["remember / forget", "Nhớ/Quên việc ĐÃ làm", "Nhớ/Quên việc PHẢI làm"],
+        ["stop", "Dừng hẳn việc đang làm", "Dừng lại ĐỂ làm việc khác"],
+        ["try", "Thử làm xem sao", "Cố gắng hết sức làm gì"],
+        ["regret", "Hối hận vì ĐÃ làm gì", "Lấy làm tiếc KHI PHẢI thông báo"]
+      ]
+    },
+    usage: [
+      "Cụm hay bẫy trong đề thi: look forward to + V-ing; be/get used to + V-ing (quen với); used to + V-bare (đã từng)."
+    ],
+    examples: [
+      { en: "I am looking forward to hearing from you soon.", vi: "Tôi rất mong sớm nhận được tin từ bạn." },
+      { en: "Don't forget to lock the door before leaving.", vi: "Đừng quên khóa cửa trước khi rời đi nhé." }
+    ]
+  },
+  {
+    id: "parts-of-speech",
+    group: "Chuyên đề Trọng tâm",
+    title: "Từ loại & Vị trí trong câu",
+    subtitle: "Nhận diện Danh từ, Động từ, Tính từ, Trạng từ qua đuôi từ và vị trí.",
+    table: {
+      headers: ["Từ loại", "Đuôi nhận biết phổ biến", "Vị trí thường gặp"],
+      rows: [
+        ["Danh từ (N)", "-tion, -ment, -ness, -ity, -ance, -er, -or, -ist", "Chủ ngữ, Tân ngữ, sau a/an/the, sau tính từ, sau giới từ"],
+        ["Tính từ (Adj)", "-ful, -less, -ous, -ive, -able, -al, -ic, -ing/-ed", "Trước Danh từ; sau to be và linking verbs (look, feel, seem...)"],
+        ["Trạng từ (Adv)", "Adj + -ly (quickly, carefully...)", "Bổ nghĩa cho Động từ, Tính từ, Trạng từ khác hoặc cả câu"],
+        ["Động từ (V)", "-ize, -ise, -ate, -fy, -en", "Đứng sau Chủ ngữ (chia theo thì và số ít/nhiều)"]
+      ]
+    },
+    usage: [
+      "Lưu ý các tính từ kết thúc bằng '-ly': friendly (thân thiện), lovely (đáng yêu), lonely (cô đơn), daily (hàng ngày)."
+    ],
+    examples: [
+      { en: "She speaks English remarkably fluently.", vi: "Cô ấy nói tiếng Anh trôi chảy một cách đáng kinh ngạc." },
+      { en: "This is an extremely effective solution.", vi: "Đây là một giải pháp cực kỳ hiệu quả." }
+    ]
+  },
+  {
+    id: "inversion-wish",
+    group: "Chuyên đề Trọng tâm",
+    title: "Đảo ngữ & Câu ước (Inversion & Wish)",
+    subtitle: "Các cấu trúc nhấn mạnh cao cấp và diễn đạt điều ước.",
+    formulas: [
+      { type: "Ước ở hiện tại", code: "S + wish(es) + S + V2/ed (were)", note: "Trái với hiện tại" },
+      { type: "Ước ở quá khứ", code: "S + wish(es) + S + had + V3/ed", note: "Tiếc nuối quá khứ" },
+      { type: "Đảo ngữ phủ định", code: "Never / Seldom / Rarely / Not only + Trợ ĐT + S + V", note: "Đưa trợ động từ lên trước chủ ngữ" },
+      { type: "Đảo ngữ với Only", code: "Only when / Only after / Only if + mệnh đề + Trợ ĐT + S + V", note: "Đảo ở mệnh đề chính" }
+    ],
+    usage: [
+      "No sooner + had + S + V3 + than + S + V2 (Vừa mới... thì...).",
+      "Hardly/Scarcely + had + S + V3 + when + S + V2 (Vừa mới... thì...)."
+    ],
+    examples: [
+      { en: "I wish I could speak five languages.", vi: "Tôi ước mình có thể nói được 5 thứ tiếng." },
+      { en: "Never have I seen such a breathtaking sunset.", vi: "Chưa bao giờ tôi thấy cảnh hoàng hôn ngoạn mục đến vậy." }
+    ]
+  }
+];
+
+function renderGrammarNav(filter = '') {
+  const container = document.getElementById('grammarNavContainer');
+  const q = filter.trim().toLowerCase();
+  const filtered = GRAMMAR_DATA.filter(item =>
+    item.title.toLowerCase().includes(q) || item.subtitle.toLowerCase().includes(q)
+  );
+
+  const groups = {};
+  for (const item of filtered) {
+    if (!groups[item.group]) groups[item.group] = [];
+    groups[item.group].push(item);
+  }
+
+  let html = '';
+  for (const [groupName, items] of Object.entries(groups)) {
+    html += `<div class="grammar-group-title">${escapeHtml(groupName)}</div>`;
+    for (const item of items) {
+      html += `<button class="grammar-nav-item" data-id="${item.id}" onclick="selectGrammar('${item.id}')">${escapeHtml(item.title)}</button>`;
+    }
+  }
+  container.innerHTML = html || `<p style="padding:10px; color:var(--text-muted); font-size:0.86rem;">Không tìm thấy chuyên đề.</p>`;
+}
+
+function selectGrammar(id) {
+  const item = GRAMMAR_DATA.find(g => g.id === id) || GRAMMAR_DATA[0];
+  document.querySelectorAll('.grammar-nav-item').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.id === item.id);
+  });
+
+  const detail = document.getElementById('grammarDetail');
+  let html = `
+    <h2>${escapeHtml(item.title)}</h2>
+    <p class="grammar-subtitle">${escapeHtml(item.subtitle)}</p>
+  `;
+
+  if (item.formulas) {
+    html += `<div class="formula-grid">` + item.formulas.map(f => `
+      <div class="formula-box">
+        <div class="f-type">${escapeHtml(f.type)}</div>
+        <code>${escapeHtml(f.code)}</code>
+        ${f.note ? `<div style="font-size:0.8rem; color:var(--text-muted);">${escapeHtml(f.note)}</div>` : ''}
+      </div>
+    `).join('') + `</div>`;
+  }
+
+  if (item.table) {
+    html += `<table class="grammar-table"><thead><tr>${item.table.headers.map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead><tbody>`;
+    html += item.table.rows.map(r => `<tr>${r.map(c => `<td>${escapeHtml(c)}</td>`).join('')}</tr>`).join('');
+    html += `</tbody></table>`;
+  }
+
+  if (item.usage) {
+    html += `<h3 class="grammar-section-h3">Cách dùng &amp; Lưu ý</h3><ul class="styled-list">`;
+    html += item.usage.map(u => `<li>${escapeHtml(u)}</li>`).join('') + `</ul>`;
+  }
+
+  if (item.signals) {
+    html += `<h3 class="grammar-section-h3">Dấu hiệu nhận biết</h3><p style="background:var(--surface-2); border-left:3px solid var(--border-strong); padding:8px 12px; font-size:0.9rem;">${escapeHtml(item.signals)}</p>`;
+  }
+
+  if (item.examples) {
+    html += `<h3 class="grammar-section-h3">Ví dụ minh họa</h3>`;
+    html += item.examples.map(ex => `
+      <div class="example-row">
+        <div>
+          <div class="example-en">${escapeHtml(ex.en)}</div>
+          <div class="example-vi">${escapeHtml(ex.vi)}</div>
+        </div>
+        <button class="btn-xs" style="padding:4px 10px; font-size:0.8rem;" data-speak="${escapeHtml(ex.en)}">Nghe</button>
+      </div>
+    `).join('');
+  }
+
+  detail.innerHTML = html;
+}
+
+document.getElementById('grammarFilter').addEventListener('input', (e) => {
+  renderGrammarNav(e.target.value);
+});
+
+const quizPool = Object.entries(LOCAL_DICT).map(([word, info]) => ({ word, ...info }));
+let currentQuiz = null;
+let quizCorrect = 0;
+let quizTotal = 0;
+let quizAnswered = false;
+
+function resetQuiz() {
+  quizCorrect = 0;
+  quizTotal = 0;
+  document.getElementById('quizScore').textContent = 'Kết quả: 0 / 0';
+  nextQuizQuestion();
+}
+
+function nextQuizQuestion() {
+  quizAnswered = false;
+  currentQuiz = quizPool[Math.floor(Math.random() * quizPool.length)];
+  const body = document.getElementById('quizBody');
+
+  const optionsHtml = currentQuiz.s.map((syl, idx) =>
+    `<button class="quiz-opt-btn" onclick="answerQuiz(${idx}, this)">${idx + 1}. ${escapeHtml(syl)}</button>`
+  ).join('');
+
+  body.innerHTML = `
+    <div style="font-size:1.3rem; font-weight:700; margin-bottom:4px;">
+      ${escapeHtml(currentQuiz.word)}
+      <button class="btn-xs" style="margin-left:8px; vertical-align:middle;" data-speak="${escapeHtml(currentQuiz.word)}">Nghe</button>
+    </div>
+    <div style="font-size:0.88rem; color:var(--text-muted);">Nghĩa: ${escapeHtml(currentQuiz.vi)}</div>
+    <div class="quiz-options">${optionsHtml}</div>
+    <div id="quizFeedback"></div>
+  `;
+}
+
+function answerQuiz(idx, btnEl) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  quizTotal++;
+
+  const buttons = document.querySelectorAll('.quiz-opt-btn');
+  const isCorrect = idx === currentQuiz.stress;
+  if (isCorrect) {
+    quizCorrect++;
+    btnEl.classList.add('correct');
+  } else {
+    btnEl.classList.add('wrong');
+    if (buttons[currentQuiz.stress]) buttons[currentQuiz.stress].classList.add('correct');
+  }
+
+  document.getElementById('quizScore').textContent = `Kết quả: ${quizCorrect} / ${quizTotal}`;
+  document.getElementById('quizFeedback').innerHTML = `
+    <div class="rule-line" style="margin-bottom:12px;">
+      <strong>${isCorrect ? 'Đúng.' : 'Sai.'}</strong>
+      Trọng âm rơi vào âm tiết thứ ${currentQuiz.stress + 1}: <strong>${escapeHtml(currentQuiz.s[currentQuiz.stress].toUpperCase())}</strong> (${escapeHtml(currentQuiz.ipa)}).
+      <div style="color:var(--text-muted); margin-top:3px;">${escapeHtml(currentQuiz.rule)}</div>
+    </div>
+    <button class="btn-action primary" onclick="nextQuizQuestion()">Câu tiếp theo</button>
+  `;
+  speakText(currentQuiz.word);
+}
+
+const HOMEWORK_BANK = [
+  { topic: "tenses", q: "Water ____ at 100 degrees Celsius under normal atmospheric pressure.", options: ["boil", "boils", "is boiling", "boiled"], ans: 1, exp: "Chân lý hiển nhiên dùng Hiện tại đơn; 'Water' là danh từ không đếm được nên động từ thêm 's'.", audio: "Water boils at 100 degrees Celsius under normal atmospheric pressure." },
+  { topic: "tenses", q: "Listen! Someone ____ at the front door.", options: ["knocks", "knocked", "is knocking", "has knocked"], ans: 2, exp: "Có dấu hiệu 'Listen!' diễn tả hành động đang xảy ra ngay lúc nói → Hiện tại tiếp diễn.", audio: "Listen! Someone is knocking at the front door." },
+  { topic: "tenses", q: "I ____ in Hanoi since I graduated from university in 2018.", options: ["live", "lived", "have lived", "am living"], ans: 2, exp: "Có 'since + mốc quá khứ' diễn tả hành động kéo dài từ quá khứ tới hiện tại → Hiện tại hoàn thành.", audio: "I have lived in Hanoi since I graduated from university in 2018." },
+  { topic: "tenses", q: "When I arrived at the station, the train ____.", options: ["already left", "has already left", "had already left", "was leaving"], ans: 2, exp: "Hành động tàu rời bến xảy ra TRƯỚC hành động tôi tới ga trong quá khứ → Quá khứ hoàn thành (had + V3).", audio: "When I arrived at the station, the train had already left." },
+  { topic: "tenses", q: "While she ____ dinner, the phone suddenly rang.", options: ["cooked", "was cooking", "has cooked", "is cooking"], ans: 1, exp: "Hành động đang diễn ra trong quá khứ (QKTD) thì có hành động khác xen vào (QKĐ).", audio: "While she was cooking dinner, the phone suddenly rang." },
+  { topic: "tenses", q: "By the end of next month, we ____ this project.", options: ["will finish", "will be finishing", "will have finished", "finish"], ans: 2, exp: "Có 'By the end of + mốc tương lai' → Tương lai hoàn thành (will have + V3).", audio: "By the end of next month, we will have finished this project." },
+  { topic: "tenses", q: "At 9 o'clock tomorrow morning, I ____ an important presentation.", options: ["will give", "will be giving", "give", "gave"], ans: 1, exp: "Giờ cụ thể trong tương lai ('At 9 o'clock tomorrow') → Tương lai tiếp diễn.", audio: "At 9 o'clock tomorrow morning, I will be giving an important presentation." },
+  { topic: "tenses", q: "She looks exhausted because she ____ all morning.", options: ["runs", "ran", "has been running", "will run"], ans: 2, exp: "Nhấn mạnh quá trình liên tục vừa mới dứt để lại kết quả rõ rệt ở hiện tại → Hiện tại hoàn thành tiếp diễn.", audio: "She looks exhausted because she has been running all morning." },
+  { topic: "grammar", q: "If I ____ you, I would reconsider that decision immediately.", options: ["am", "was", "were", "had been"], ans: 2, exp: "Câu điều kiện loại 2 (trái với hiện tại) dùng 'were' cho tất cả các ngôi.", audio: "If I were you, I would reconsider that decision immediately." },
+  { topic: "grammar", q: "This historical bridge ____ in 1995.", options: ["built", "was built", "has built", "is built"], ans: 1, exp: "Câu bị động ở Quá khứ đơn (chủ ngữ chỉ vật + mốc năm quá khứ 1995) → was/were + V3.", audio: "This historical bridge was built in 1995." },
+  { topic: "grammar", q: "If she had studied harder, she ____ the entrance exam.", options: ["would pass", "will pass", "would have passed", "passed"], ans: 2, exp: "Câu điều kiện loại 3 (If + QKHT, S + would/could + have + V3).", audio: "If she had studied harder, she would have passed the entrance exam." },
+  { topic: "grammar", q: "He asked me where ____ the previous day.", options: ["did I go", "I went", "I had gone", "had I gone"], ans: 2, exp: "Câu tường thuật: không đảo ngữ và phải lùi thì (Quá khứ đơn → Quá khứ hoàn thành).", audio: "He asked me where I had gone the previous day." },
+  { topic: "grammar", q: "The woman ____ lives next door is a well-known surgeon.", options: ["which", "whom", "who", "whose"], ans: 2, exp: "Thay thế cho danh từ chỉ người và làm chủ ngữ của mệnh đề quan hệ → dùng 'who'.", audio: "The woman who lives next door is a well-known surgeon." },
+  { topic: "grammar", q: "The harder you practice, ____ you will speak English.", options: ["the more fluent", "the more fluently", "more fluently", "the most fluently"], ans: 1, exp: "So sánh kép (The + so sánh hơn..., the + so sánh hơn...). Bổ nghĩa cho động từ 'speak' nên dùng trạng từ 'fluently'.", audio: "The harder you practice, the more fluently you speak English." },
+  { topic: "grammar", q: "You ____ smoke in the hospital; it is strictly prohibited.", options: ["don't have to", "needn't", "mustn't", "might not"], ans: 2, exp: "mustn't = bị cấm làm gì; don't have to = không cần thiết.", audio: "You mustn't smoke in the hospital; it is strictly prohibited." },
+  { topic: "grammar", q: "I am really looking forward to ____ from you soon.", options: ["hear", "hearing", "heard", "to hear"], ans: 1, exp: "Cụm cố định: look forward to + V-ing (mong đợi điều gì).", audio: "I am really looking forward to hearing from you soon." },
+  { topic: "grammar", q: "Never ____ such a breathtaking performance before.", options: ["I have seen", "have I seen", "did I see", "I saw"], ans: 1, exp: "Đảo ngữ với trạng từ phủ định 'Never' đứng đầu câu: Never + trợ động từ + S + V.", audio: "Never have I seen such a breathtaking performance before." },
+  { topic: "grammar", q: "Don't forget ____ all the lights before leaving the classroom.", options: ["turning off", "turn off", "to turn off", "turned off"], ans: 2, exp: "forget + to V: quên việc PHẢI làm; forget + V-ing: quên việc ĐÃ làm.", audio: "Don't forget to turn off all the lights before leaving the classroom." },
+  { topic: "stress", q: "Chọn từ có trọng âm khác với các từ còn lại:", options: ["happy", "table", "hotel", "doctor"], ans: 2, exp: "'hotel' nhấn âm 2 (/həʊˈtel/), các từ còn lại ('happy', 'table', 'doctor') đều nhấn âm 1.", audio: "hotel" },
+  { topic: "stress", q: "Chọn từ có trọng âm khác với các từ còn lại:", options: ["information", "education", "university", "comfortable"], ans: 3, exp: "'comfortable' nhấn âm 1 (/ˈkʌmf.tə.bəl/), 3 từ còn lại đều nhấn âm 3.", audio: "comfortable" },
+  { topic: "stress", q: "Chọn từ có trọng âm rơi vào âm tiết thứ 2:", options: ["photograph", "photography", "photographic", "business"], ans: 1, exp: "pho-TOG-ra-phy nhấn âm 2 (quy tắc đuôi -phy lùi 3 âm từ cuối).", audio: "photography" },
+  { topic: "stress", q: "Chọn từ có âm CÂM (chữ cái viết nhưng không phát âm):", options: ["receipt", "record", "repeat", "reduce"], ans: 0, exp: "Từ 'receipt' có chữ 'p' bị câm hoàn toàn, phát âm là /rɪˈsiːt/.", audio: "receipt" },
+  { topic: "stress", q: "Trong câu 'He wants to ____ a song', từ 'record' nhấn vào âm nào?", options: ["Âm 1 (REC-ord)", "Âm 2 (rec-ORD)", "Cả hai đều đúng", "Không nhấn âm nào"], ans: 1, exp: "Sau 'to' là Động từ nguyên mẫu → 'record' (động từ) nhấn âm tiết thứ 2: /rɪˈkɔːd/.", audio: "He wants to record a song." },
+  { topic: "stress", q: "Từ 'business' khi phát âm chuẩn có bao nhiêu âm tiết?", options: ["1 âm tiết", "2 âm tiết", "3 âm tiết", "4 âm tiết"], ans: 1, exp: "'business' chỉ phát âm 2 âm tiết: /ˈbɪz.nəs/ (nhấn âm 1).", audio: "business" }
+];
+
+let customHwQuestions = JSON.parse(localStorage.getItem('em_hw_custom') || '[]');
+let hwHistory = JSON.parse(localStorage.getItem('em_hw_history') || '[]');
+let currentHwSet = [];
+let hwUserAnswers = {};
+let hwSubmitted = false;
+
+function toggleHwAddPanel() {
+  document.getElementById('hwAddPanel').classList.toggle('open');
+}
+
+function saveCustomHw() {
+  const q = document.getElementById('newHwQ').value.trim();
+  const a = document.getElementById('newHwA').value.trim();
+  const b = document.getElementById('newHwB').value.trim();
+  const c = document.getElementById('newHwC').value.trim();
+  const d = document.getElementById('newHwD').value.trim();
+  const ans = parseInt(document.getElementById('newHwAns').value, 10);
+  const exp = document.getElementById('newHwExp').value.trim() || 'Câu hỏi do giáo viên giao.';
+
+  if (!q || !a || !b || !c || !d) {
+    showToast('Vui lòng điền đủ câu hỏi và 4 đáp án A, B, C, D.');
+    return;
+  }
+
+  customHwQuestions.unshift({ topic: 'custom', q, options: [a, b, c, d], ans, exp, audio: q.replace(/____/g, [a, b, c, d][ans]) });
+  localStorage.setItem('em_hw_custom', JSON.stringify(customHwQuestions));
+  document.getElementById('newHwQ').value = '';
+  document.getElementById('newHwA').value = '';
+  document.getElementById('newHwB').value = '';
+  document.getElementById('newHwC').value = '';
+  document.getElementById('newHwD').value = '';
+  document.getElementById('newHwExp').value = '';
+  toggleHwAddPanel();
+  showToast('Đã lưu câu hỏi mới vào mục Bài tập Thầy giao.');
+  document.getElementById('hwTopicSelect').value = 'custom';
+  startBtvn();
+}
+
+function startBtvn() {
+  const topic = document.getElementById('hwTopicSelect').value;
+  const count = parseInt(document.getElementById('hwCountSelect').value, 10);
+  const combined = [...customHwQuestions, ...HOMEWORK_BANK];
+  let pool = topic === 'all' ? combined : combined.filter(item => item.topic === topic);
+
+  if (!pool.length) {
+    document.getElementById('hwResultBanner').innerHTML = '';
+    document.getElementById('hwListContainer').innerHTML = `<p style="color:var(--text-muted); padding:14px 0;">Chưa có câu hỏi nào trong mục này. Hãy bấm <strong>+ Thêm câu hỏi</strong> hoặc chọn chủ đề khác.</p>`;
+    document.getElementById('hwSubmitRow').innerHTML = '';
+    return;
+  }
+
+  const shuffled = [...pool].sort(() => Math.random() - 0.5);
+  currentHwSet = shuffled.slice(0, Math.min(count, shuffled.length));
+  hwUserAnswers = {};
+  hwSubmitted = false;
+  renderBtvnList();
+}
+
+function selectHwOption(qIdx, optIdx) {
+  if (hwSubmitted) return;
+  hwUserAnswers[qIdx] = optIdx;
+  renderBtvnList();
+}
+
+function renderBtvnList() {
+  const listEl = document.getElementById('hwListContainer');
+  const bannerEl = document.getElementById('hwResultBanner');
+  const submitRow = document.getElementById('hwSubmitRow');
+  const letters = ['A', 'B', 'C', 'D'];
+  const topicLabel = { tenses: '12 Thì', grammar: 'Ngữ pháp', stress: 'Trọng âm', custom: 'Thầy giao' };
+
+  if (!hwSubmitted) bannerEl.innerHTML = '';
+
+  listEl.innerHTML = currentHwSet.map((item, qIdx) => {
+    const chosen = hwUserAnswers[qIdx];
+    const optsHtml = item.options.map((opt, oIdx) => {
+      let cls = '';
+      if (hwSubmitted) {
+        if (oIdx === item.ans) cls = 'is-correct';
+        else if (chosen === oIdx) cls = 'is-wrong';
+      } else if (chosen === oIdx) {
+        cls = 'selected';
+      }
+      return `<div class="hw-opt ${cls}" onclick="selectHwOption(${qIdx}, ${oIdx})"><strong>${letters[oIdx]}.</strong> <span>${escapeHtml(opt)}</span></div>`;
+    }).join('');
+
+    const expHtml = hwSubmitted
+      ? `<div class="hw-exp"><strong>${chosen === item.ans ? 'Đúng.' : `Sai (Đáp án: ${letters[item.ans]}).`}</strong> ${escapeHtml(item.exp)}</div>`
+      : '';
+
+    return `
+      <div class="hw-question">
+        <div class="hw-q-title">
+          <span>Câu ${qIdx + 1}. ${escapeHtml(item.q)}</span>
+          <span style="display:inline-flex; gap:6px; align-items:center;">
+            ${item.audio ? `<button class="btn-xs" data-speak="${escapeHtml(item.audio)}">Nghe</button>` : ''}
+            <span class="hw-tag">${escapeHtml(topicLabel[item.topic] || 'BTVN')}</span>
+          </span>
+        </div>
+        <div class="hw-opts">${optsHtml}</div>
+        ${expHtml}
+      </div>
+    `;
+  }).join('');
+
+  if (hwSubmitted) {
+    submitRow.innerHTML = `<button class="btn-action primary" onclick="startBtvn()">Làm đề mới</button>`;
+  } else {
+    const answeredCount = Object.keys(hwUserAnswers).length;
+    submitRow.innerHTML = `
+      <button class="btn-action primary" onclick="submitBtvn()">Nộp bài &amp; Chấm điểm</button>
+      <span style="font-size:0.84rem; color:var(--text-muted);">Đã chọn ${answeredCount} / ${currentHwSet.length} câu</span>
+    `;
+  }
+}
+
+function submitBtvn() {
+  if (!currentHwSet.length) return;
+  hwSubmitted = true;
+  let correct = 0;
+  currentHwSet.forEach((item, idx) => {
+    if (hwUserAnswers[idx] === item.ans) correct++;
+  });
+  const total = currentHwSet.length;
+  const score10 = ((correct / total) * 10).toFixed(1);
+  const topicText = document.getElementById('hwTopicSelect').selectedOptions[0].textContent;
+
+  document.getElementById('hwResultBanner').innerHTML = `
+    <div class="hw-score-banner">
+      <div>
+        <div style="font-size:0.78rem; text-transform:uppercase; color:var(--text-muted); font-weight:700;">Kết quả chấm điểm</div>
+        <div style="font-size:1.3rem; font-weight:700;">${score10} / 10 điểm <span style="font-size:0.94rem; font-weight:500; color:var(--text-muted);">(${correct}/${total} câu đúng)</span></div>
+      </div>
+      <div style="font-weight:700; color:${correct / total >= 0.7 ? 'var(--success)' : 'var(--danger)'};">
+        ${correct / total >= 0.7 ? 'Đạt yêu cầu' : 'Cần ôn tập lại'}
+      </div>
+    </div>
+  `;
+
+  hwHistory.unshift({
+    date: new Date().toLocaleString('vi-VN'),
+    topic: topicText,
+    score: `${score10}/10 (${correct}/${total})`
+  });
+  hwHistory = hwHistory.slice(0, 15);
+  localStorage.setItem('em_hw_history', JSON.stringify(hwHistory));
+  renderHwHistory();
+  renderBtvnList();
+}
+
+function renderHwHistory() {
+  const card = document.getElementById('hwHistoryCard');
+  const body = document.getElementById('hwHistoryBody');
+  if (!hwHistory.length) { card.style.display = 'none'; return; }
+  card.style.display = 'block';
+  body.innerHTML = `
+    <table class="grammar-table">
+      <thead><tr><th>Thời gian</th><th>Chủ đề</th><th>Điểm số</th></tr></thead>
+      <tbody>${hwHistory.map(h => `<tr><td>${escapeHtml(h.date)}</td><td>${escapeHtml(h.topic)}</td><td><strong>${escapeHtml(h.score)}</strong></td></tr>`).join('')}</tbody>
+    </table>
+  `;
+}
+
+function clearHwHistory() {
+  hwHistory = [];
+  localStorage.removeItem('em_hw_history');
+  renderHwHistory();
+}
+
+function switchTab(tabName) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${tabName}`));
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+});
+
+const themeToggle = document.getElementById('themeToggle');
+const savedTheme = localStorage.getItem('em_theme') || 'light';
+if (savedTheme === 'dark') {
+  document.documentElement.setAttribute('data-theme', 'dark');
+  themeToggle.textContent = 'Sáng';
+}
+themeToggle.addEventListener('click', () => {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  if (isDark) {
+    document.documentElement.removeAttribute('data-theme');
+    themeToggle.textContent = 'Tối';
+    localStorage.setItem('em_theme', 'light');
+  } else {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    themeToggle.textContent = 'Sáng';
+    localStorage.setItem('em_theme', 'dark');
+  }
+});
+
+document.getElementById('apiModal').addEventListener('click', (e) => {
+  if (e.target.id === 'apiModal') closeApiModal();
+});
+
+updateApiBadge();
+renderHistory();
+handleLookup('information', false);
+loadBatchPreset('common');
+renderGrammarNav();
+selectGrammar('present-simple');
+nextQuizQuestion();
+startBtvn();
+renderHwHistory();
+</script>
+</body>
+</html>
